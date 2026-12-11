@@ -9,7 +9,6 @@ package com.mycompany.modulovotacao;
  * @author 202412030004
  */
 public class ModuloVotacao {
-
     public static void main(String[] args) {
         System.out.println("Hello World!");
     }
