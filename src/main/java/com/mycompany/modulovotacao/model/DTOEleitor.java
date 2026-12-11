@@ -9,5 +9,18 @@ package com.mycompany.modulovotacao.model;
  * @author vinicius
  */
 public class DTOEleitor {
-    
+    private int idEleitor;
+    private String matricula;
+    private String senha;
+    private boolean jaVotou;
+
+    public void validarCredenciais() {
+        //boolean
+        return;
+    }
+
+    public void consultarSituacaoVoto() {
+        //boolean
+        return;
+    }
 }

@@ -4,10 +4,27 @@
  */
 package com.mycompany.modulovotacao.model;
 
+import java.util.Date;
+
 /**
  *
  * @author vinicius
  */
 public class DTOEleicao {
-    
+    private int idEleicao;
+    private Date dataInicio;
+    private Date dataFim;
+    private String situacao;
+
+
+
+    public void verificarSituacao() {
+        //boolean
+        return;
+    }
+
+    public void estaAberta() {
+        //boolean
+        return;
+    }
 }

@@ -4,10 +4,18 @@
  */
 package com.mycompany.modulovotacao.model;
 
+import java.util.Date;
+
 /**
  *
  * @author vinicius
  */
 public class DTOVoto {
-    
+    private int idVoto;
+    private Date dataHora;
+
+    public void registrar() {
+        //boollean
+        return;
+    }
 }

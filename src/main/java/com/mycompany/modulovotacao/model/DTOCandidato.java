@@ -9,5 +9,14 @@ package com.mycompany.modulovotacao.model;
  * @author vinicius
  */
 public class DTOCandidato {
-    
+    private int idCanidato;
+    private String nomePet;
+    private String nomeResponsavel;
+    private String fotografia;
+    private boolean ativo;
+
+    public void consultarDisponibilidade() {
+        //boolean
+        return;
+    }
 }
