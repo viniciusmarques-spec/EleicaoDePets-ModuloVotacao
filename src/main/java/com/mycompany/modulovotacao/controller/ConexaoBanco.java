@@ -9,9 +9,9 @@ import java.sql.*;
  * @author vinicius
  */
 public class ConexaoBanco {
-    private String url;
-    private String user;
-    private String password;
+    private final String url = "jdbc:mysql://localhost:3307/mydb";
+    private final String user = "root";
+    private final String password = "change-me";
     public Connection conecta() throws SQLException{
         Connection conn  = DriverManager.getConnection(url, user, password);
         return conn;

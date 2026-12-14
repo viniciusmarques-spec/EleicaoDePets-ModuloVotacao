@@ -3,7 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.mycompany.modulovotacao.view;
-
+import com.mycompany.modulovotacao.controller.DAOCandidato;
+import com.mycompany.modulovotacao.model.DTOCandidato;
+import java.util.ArrayList;
 /**
  *
  * @author vinicius
@@ -17,6 +19,16 @@ public class MainPage extends javax.swing.JFrame {
      */
     public MainPage() {
         initComponents();
+        try{
+            DAOCandidato dc = new DAOCandidato();
+            ArrayList<DTOCandidato> lista = dc.listarCandidatos();
+            for(DTOCandidato candidato : lista){
+                System.out.println(candidato.getNomePet());
+            }
+
+        }catch(Exception e){
+            System.out.println(e.getMessage());
+        }
     }
 
     /**

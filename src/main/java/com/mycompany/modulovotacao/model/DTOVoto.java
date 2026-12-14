@@ -4,7 +4,7 @@
  */
 package com.mycompany.modulovotacao.model;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 
 /**
  *
@@ -12,10 +12,25 @@ import java.util.Date;
  */
 public class DTOVoto {
     private int idVoto;
-    private Date dataHora;
+    private LocalDateTime dataHora;
 
+    public DTOVoto(int idVoto, LocalDateTime dataHora) {
+        this.idVoto = idVoto;
+        this.dataHora = dataHora;
+    }
+    
     public void registrar() {
         //boollean
         return;
     }
+
+    public int getIdVoto() {
+        return idVoto;
+    }
+
+    public LocalDateTime getDataHora() {
+        return dataHora;
+    }
+    
+    
 }

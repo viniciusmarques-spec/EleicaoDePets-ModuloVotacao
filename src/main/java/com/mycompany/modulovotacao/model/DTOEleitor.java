@@ -14,13 +14,37 @@ public class DTOEleitor {
     private String senha;
     private boolean jaVotou;
 
-    public void validarCredenciais() {
+    public DTOEleitor(int idEleitor, String matricula, String senha, boolean jaVotou) {
+        this.idEleitor = idEleitor;
+        this.matricula = matricula;
+        this.senha = senha;
+        this.jaVotou = jaVotou;
+    }
+    
+    public boolean validarCredenciais() {
         //boolean
-        return;
+        return jaVotou;
     }
 
     public void consultarSituacaoVoto() {
         //boolean
         return;
     }
+
+    public int getIdEleitor() {
+        return idEleitor;
+    }
+
+    public String getMatricula() {
+        return matricula;
+    }
+
+    public String getSenha() {
+        return senha;
+    }
+
+    public boolean isJaVotou() {
+        return jaVotou;
+    }
+    
 }
