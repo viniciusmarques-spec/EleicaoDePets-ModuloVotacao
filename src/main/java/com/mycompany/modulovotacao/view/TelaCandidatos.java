@@ -5,55 +5,38 @@
 package com.mycompany.modulovotacao.view;
 //import com.formdev.flatlaf.FlatDarkLaf;
 import  com.formdev.flatlaf.intellijthemes.FlatArcIJTheme;
+import com.mycompany.modulovotacao.controller.ControladorVotacao;
+import com.mycompany.modulovotacao.controller.dto.DTOCandidato;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 /**
  *
  * @author 202412030005
  */
-public class TelaCandidatos extends javax.swing.JFrame {
-
+public class TelaCandidatos extends javax.swing.JInternalFrame {
+    ArrayList<DTOCandidato> candidatos;
     /**
      * Creates new form TelaCandidatoss
      */
+    
+    
     public TelaCandidatos() {
-        //inicializar o LaF flatlaf
+        ControladorVotacao controlador = new ControladorVotacao();
+        try{
+            candidatos = controlador.listarCandidatos();
+            
+        } catch(SQLException e){
+            JOptionPane.showMessageDialog(this,null, e.getMessage() ,JOptionPane.ERROR_MESSAGE);
+            TelaVotacao telaPrincipal = (TelaVotacao) getTopLevelAncestor();
+            telaPrincipal.exibirTelaLogin();
+            dispose();
+        }
         FlatArcIJTheme.setup();
-        //FlatDarkLaf.setup();
+
         initComponents();
         setSize(1280, 720);
-        setLocationRelativeTo(null); // centers the window
-    }
-
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(TelaCandidatos.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(TelaCandidatos.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(TelaCandidatos.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(TelaCandidatos.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new TelaCandidatos().setVisible(true);
-            }
-        });
     }
     
     /**
@@ -65,11 +48,21 @@ public class TelaCandidatos extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        grupoOpcoesCandidatos = new javax.swing.ButtonGroup();
         jPanel2 = new javax.swing.JPanel();
         jLabel14 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
         jPanelGroupPets = new javax.swing.JPanel();
-        jPanelCardPet3 = new javax.swing.JPanel();
+        jPanelCardPet1 = new javax.swing.JPanel();
+        jLabel30 = new javax.swing.JLabel();
+        jPanel16 = new javax.swing.JPanel();
+        jPanel17 = new javax.swing.JPanel();
+        jLabel31 = new javax.swing.JLabel();
+        jLabel32 = new javax.swing.JLabel();
+        jLabel33 = new javax.swing.JLabel();
+        jPanel18 = new javax.swing.JPanel();
+        lblTituloPet1 = new javax.swing.JLabel();
+        jPanelCardPet2 = new javax.swing.JPanel();
         jLabel26 = new javax.swing.JLabel();
         jPanel12 = new javax.swing.JPanel();
         jPanel13 = new javax.swing.JPanel();
@@ -77,8 +70,8 @@ public class TelaCandidatos extends javax.swing.JFrame {
         jLabel28 = new javax.swing.JLabel();
         jLabel29 = new javax.swing.JLabel();
         jPanel14 = new javax.swing.JPanel();
-        jLabel4 = new javax.swing.JLabel();
-        jPanelCardPet2 = new javax.swing.JPanel();
+        lblTituloPet2 = new javax.swing.JLabel();
+        jPanelCardPet3 = new javax.swing.JPanel();
         jLabel22 = new javax.swing.JLabel();
         jPanel9 = new javax.swing.JPanel();
         jPanel10 = new javax.swing.JPanel();
@@ -86,8 +79,8 @@ public class TelaCandidatos extends javax.swing.JFrame {
         jLabel24 = new javax.swing.JLabel();
         jLabel25 = new javax.swing.JLabel();
         jPanel11 = new javax.swing.JPanel();
-        jLabel3 = new javax.swing.JLabel();
-        jPanelCardPet1 = new javax.swing.JPanel();
+        lblTituloPet3 = new javax.swing.JLabel();
+        jPanelCardPet4 = new javax.swing.JPanel();
         jLabel18 = new javax.swing.JLabel();
         jPanel6 = new javax.swing.JPanel();
         jPanel7 = new javax.swing.JPanel();
@@ -95,8 +88,8 @@ public class TelaCandidatos extends javax.swing.JFrame {
         jLabel20 = new javax.swing.JLabel();
         jLabel21 = new javax.swing.JLabel();
         jPanel8 = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
-        jPanelCardPet = new javax.swing.JPanel();
+        lblTituloPet4 = new javax.swing.JLabel();
+        jPanelCardPe5 = new javax.swing.JPanel();
         jLabel13 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jPanel5 = new javax.swing.JPanel();
@@ -104,9 +97,14 @@ public class TelaCandidatos extends javax.swing.JFrame {
         jLabel17 = new javax.swing.JLabel();
         jLabel16 = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
+        lblTituloPet5 = new javax.swing.JLabel();
         jPanel15 = new javax.swing.JPanel();
         jButton1 = new javax.swing.JButton();
+        jRadioButton1 = new javax.swing.JRadioButton();
+        jRadioButton2 = new javax.swing.JRadioButton();
+        jRadioButton3 = new javax.swing.JRadioButton();
+        jRadioButton4 = new javax.swing.JRadioButton();
+        jRadioButton5 = new javax.swing.JRadioButton();
 
         setBackground(new java.awt.Color(255, 255, 255));
         setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
@@ -121,7 +119,67 @@ public class TelaCandidatos extends javax.swing.JFrame {
 
         jPanel1.setPreferredSize(new java.awt.Dimension(1350, 648));
 
-        jPanelCardPet3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jPanelCardPet1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel30.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/modulovotacao/view/images/cachorro.png"))); // NOI18N
+        jLabel30.setToolTipText("");
+
+        jPanel16.setPreferredSize(new java.awt.Dimension(240, 120));
+        jPanel16.setRequestFocusEnabled(false);
+        jPanel16.setLayout(new java.awt.GridLayout(4, 0));
+
+        jPanel17.setLayout(new javax.swing.BoxLayout(jPanel17, javax.swing.BoxLayout.Y_AXIS));
+
+        jLabel31.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        jLabel31.setText("Info: lorem ipsum");
+        jLabel31.setMaximumSize(new java.awt.Dimension(90, 12));
+        jPanel17.add(jLabel31);
+
+        jLabel32.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        jLabel32.setText("Info: lorem ipsum");
+        jPanel17.add(jLabel32);
+
+        jLabel33.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        jLabel33.setText("Info: lorem ipsum");
+        jPanel17.add(jLabel33);
+
+        lblTituloPet1.setFont(new java.awt.Font("SansSerif", 0, 36)); // NOI18N
+        lblTituloPet1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTituloPet1.setText("PET1");
+        jPanel18.add(lblTituloPet1);
+
+        javax.swing.GroupLayout jPanelCardPet1Layout = new javax.swing.GroupLayout(jPanelCardPet1);
+        jPanelCardPet1.setLayout(jPanelCardPet1Layout);
+        jPanelCardPet1Layout.setHorizontalGroup(
+            jPanelCardPet1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanelCardPet1Layout.createSequentialGroup()
+                .addGroup(jPanelCardPet1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanelCardPet1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanelCardPet1Layout.createSequentialGroup()
+                            .addContainerGap()
+                            .addComponent(jPanel17, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(jLabel30, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jPanel16, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanelCardPet1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jPanel18, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(0, 0, 0))
+        );
+        jPanelCardPet1Layout.setVerticalGroup(
+            jPanelCardPet1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanelCardPet1Layout.createSequentialGroup()
+                .addComponent(jLabel30)
+                .addGap(11, 11, 11)
+                .addComponent(jPanel18, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jPanel17, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(29, 29, 29)
+                .addComponent(jPanel16, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+
+        jPanelGroupPets.add(jPanelCardPet1);
+
+        jPanelCardPet2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel26.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/modulovotacao/view/images/cachorro.png"))); // NOI18N
         jLabel26.setToolTipText("");
@@ -145,31 +203,31 @@ public class TelaCandidatos extends javax.swing.JFrame {
         jLabel29.setText("Info: lorem ipsum");
         jPanel13.add(jLabel29);
 
-        jLabel4.setFont(new java.awt.Font("SansSerif", 0, 36)); // NOI18N
-        jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel4.setText("PET1");
-        jPanel14.add(jLabel4);
+        lblTituloPet2.setFont(new java.awt.Font("SansSerif", 0, 36)); // NOI18N
+        lblTituloPet2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTituloPet2.setText("PET1");
+        jPanel14.add(lblTituloPet2);
 
-        javax.swing.GroupLayout jPanelCardPet3Layout = new javax.swing.GroupLayout(jPanelCardPet3);
-        jPanelCardPet3.setLayout(jPanelCardPet3Layout);
-        jPanelCardPet3Layout.setHorizontalGroup(
-            jPanelCardPet3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanelCardPet3Layout.createSequentialGroup()
-                .addGroup(jPanelCardPet3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanelCardPet3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanelCardPet3Layout.createSequentialGroup()
+        javax.swing.GroupLayout jPanelCardPet2Layout = new javax.swing.GroupLayout(jPanelCardPet2);
+        jPanelCardPet2.setLayout(jPanelCardPet2Layout);
+        jPanelCardPet2Layout.setHorizontalGroup(
+            jPanelCardPet2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanelCardPet2Layout.createSequentialGroup()
+                .addGroup(jPanelCardPet2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanelCardPet2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanelCardPet2Layout.createSequentialGroup()
                             .addContainerGap()
                             .addComponent(jPanel13, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addComponent(jLabel26, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(jPanel12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanelCardPet3Layout.createSequentialGroup()
+                    .addGroup(jPanelCardPet2Layout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(jPanel14, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(0, 0, 0))
         );
-        jPanelCardPet3Layout.setVerticalGroup(
-            jPanelCardPet3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanelCardPet3Layout.createSequentialGroup()
+        jPanelCardPet2Layout.setVerticalGroup(
+            jPanelCardPet2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanelCardPet2Layout.createSequentialGroup()
                 .addComponent(jLabel26)
                 .addGap(11, 11, 11)
                 .addComponent(jPanel14, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -179,9 +237,9 @@ public class TelaCandidatos extends javax.swing.JFrame {
                 .addComponent(jPanel12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
-        jPanelGroupPets.add(jPanelCardPet3);
+        jPanelGroupPets.add(jPanelCardPet2);
 
-        jPanelCardPet2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jPanelCardPet3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel22.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/modulovotacao/view/images/cachorro.png"))); // NOI18N
         jLabel22.setToolTipText("");
@@ -205,31 +263,31 @@ public class TelaCandidatos extends javax.swing.JFrame {
         jLabel25.setText("Info: lorem ipsum");
         jPanel10.add(jLabel25);
 
-        jLabel3.setFont(new java.awt.Font("SansSerif", 0, 36)); // NOI18N
-        jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel3.setText("PET2");
-        jPanel11.add(jLabel3);
+        lblTituloPet3.setFont(new java.awt.Font("SansSerif", 0, 36)); // NOI18N
+        lblTituloPet3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTituloPet3.setText("PET2");
+        jPanel11.add(lblTituloPet3);
 
-        javax.swing.GroupLayout jPanelCardPet2Layout = new javax.swing.GroupLayout(jPanelCardPet2);
-        jPanelCardPet2.setLayout(jPanelCardPet2Layout);
-        jPanelCardPet2Layout.setHorizontalGroup(
-            jPanelCardPet2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanelCardPet2Layout.createSequentialGroup()
-                .addGroup(jPanelCardPet2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanelCardPet2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanelCardPet2Layout.createSequentialGroup()
+        javax.swing.GroupLayout jPanelCardPet3Layout = new javax.swing.GroupLayout(jPanelCardPet3);
+        jPanelCardPet3.setLayout(jPanelCardPet3Layout);
+        jPanelCardPet3Layout.setHorizontalGroup(
+            jPanelCardPet3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanelCardPet3Layout.createSequentialGroup()
+                .addGroup(jPanelCardPet3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanelCardPet3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanelCardPet3Layout.createSequentialGroup()
                             .addContainerGap()
                             .addComponent(jPanel10, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addComponent(jLabel22, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanelCardPet2Layout.createSequentialGroup()
+                    .addGroup(jPanelCardPet3Layout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(0, 0, 0))
         );
-        jPanelCardPet2Layout.setVerticalGroup(
-            jPanelCardPet2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanelCardPet2Layout.createSequentialGroup()
+        jPanelCardPet3Layout.setVerticalGroup(
+            jPanelCardPet3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanelCardPet3Layout.createSequentialGroup()
                 .addComponent(jLabel22)
                 .addGap(11, 11, 11)
                 .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -239,9 +297,9 @@ public class TelaCandidatos extends javax.swing.JFrame {
                 .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
-        jPanelGroupPets.add(jPanelCardPet2);
+        jPanelGroupPets.add(jPanelCardPet3);
 
-        jPanelCardPet1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jPanelCardPet4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel18.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/modulovotacao/view/images/cachorro.png"))); // NOI18N
         jLabel18.setToolTipText("");
@@ -265,31 +323,31 @@ public class TelaCandidatos extends javax.swing.JFrame {
         jLabel21.setText("Info: lorem ipsum");
         jPanel7.add(jLabel21);
 
-        jLabel2.setFont(new java.awt.Font("SansSerif", 0, 36)); // NOI18N
-        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel2.setText("PET3");
-        jPanel8.add(jLabel2);
+        lblTituloPet4.setFont(new java.awt.Font("SansSerif", 0, 36)); // NOI18N
+        lblTituloPet4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTituloPet4.setText("PET3");
+        jPanel8.add(lblTituloPet4);
 
-        javax.swing.GroupLayout jPanelCardPet1Layout = new javax.swing.GroupLayout(jPanelCardPet1);
-        jPanelCardPet1.setLayout(jPanelCardPet1Layout);
-        jPanelCardPet1Layout.setHorizontalGroup(
-            jPanelCardPet1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanelCardPet1Layout.createSequentialGroup()
-                .addGroup(jPanelCardPet1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanelCardPet1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanelCardPet1Layout.createSequentialGroup()
+        javax.swing.GroupLayout jPanelCardPet4Layout = new javax.swing.GroupLayout(jPanelCardPet4);
+        jPanelCardPet4.setLayout(jPanelCardPet4Layout);
+        jPanelCardPet4Layout.setHorizontalGroup(
+            jPanelCardPet4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanelCardPet4Layout.createSequentialGroup()
+                .addGroup(jPanelCardPet4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanelCardPet4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanelCardPet4Layout.createSequentialGroup()
                             .addContainerGap()
                             .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addComponent(jLabel18, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanelCardPet1Layout.createSequentialGroup()
+                    .addGroup(jPanelCardPet4Layout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(0, 0, 0))
         );
-        jPanelCardPet1Layout.setVerticalGroup(
-            jPanelCardPet1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanelCardPet1Layout.createSequentialGroup()
+        jPanelCardPet4Layout.setVerticalGroup(
+            jPanelCardPet4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanelCardPet4Layout.createSequentialGroup()
                 .addComponent(jLabel18)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -299,9 +357,9 @@ public class TelaCandidatos extends javax.swing.JFrame {
                 .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
-        jPanelGroupPets.add(jPanelCardPet1);
+        jPanelGroupPets.add(jPanelCardPet4);
 
-        jPanelCardPet.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jPanelCardPe5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel13.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/modulovotacao/view/images/cachorro.png"))); // NOI18N
         jLabel13.setToolTipText("");
@@ -325,30 +383,30 @@ public class TelaCandidatos extends javax.swing.JFrame {
         jLabel16.setText("Info: lorem ipsum");
         jPanel5.add(jLabel16);
 
-        jLabel1.setFont(new java.awt.Font("SansSerif", 0, 36)); // NOI18N
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("PET4");
-        jPanel4.add(jLabel1);
+        lblTituloPet5.setFont(new java.awt.Font("SansSerif", 0, 36)); // NOI18N
+        lblTituloPet5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTituloPet5.setText("PET4");
+        jPanel4.add(lblTituloPet5);
 
-        javax.swing.GroupLayout jPanelCardPetLayout = new javax.swing.GroupLayout(jPanelCardPet);
-        jPanelCardPet.setLayout(jPanelCardPetLayout);
-        jPanelCardPetLayout.setHorizontalGroup(
-            jPanelCardPetLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanelCardPetLayout.createSequentialGroup()
-                .addGroup(jPanelCardPetLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        javax.swing.GroupLayout jPanelCardPe5Layout = new javax.swing.GroupLayout(jPanelCardPe5);
+        jPanelCardPe5.setLayout(jPanelCardPe5Layout);
+        jPanelCardPe5Layout.setHorizontalGroup(
+            jPanelCardPe5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanelCardPe5Layout.createSequentialGroup()
+                .addGroup(jPanelCardPe5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(0, 0, Short.MAX_VALUE))
-            .addGroup(jPanelCardPetLayout.createSequentialGroup()
+            .addGroup(jPanelCardPe5Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanelCardPetLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanelCardPe5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel5, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
-        jPanelCardPetLayout.setVerticalGroup(
-            jPanelCardPetLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanelCardPetLayout.createSequentialGroup()
+        jPanelCardPe5Layout.setVerticalGroup(
+            jPanelCardPe5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanelCardPe5Layout.createSequentialGroup()
                 .addComponent(jLabel13)
                 .addGap(11, 11, 11)
                 .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -358,7 +416,7 @@ public class TelaCandidatos extends javax.swing.JFrame {
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
-        jPanelGroupPets.add(jPanelCardPet);
+        jPanelGroupPets.add(jPanelCardPe5);
 
         jButton1.setFont(new java.awt.Font("SansSerif", 0, 48)); // NOI18N
         jButton1.setText("Votar");
@@ -369,6 +427,16 @@ public class TelaCandidatos extends javax.swing.JFrame {
         });
         jPanel15.add(jButton1);
 
+        grupoOpcoesCandidatos.add(jRadioButton1);
+
+        grupoOpcoesCandidatos.add(jRadioButton2);
+
+        grupoOpcoesCandidatos.add(jRadioButton3);
+
+        grupoOpcoesCandidatos.add(jRadioButton4);
+
+        grupoOpcoesCandidatos.add(jRadioButton5);
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -378,13 +446,32 @@ public class TelaCandidatos extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(jPanel15, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(113, 113, 113)
+                .addComponent(jRadioButton1)
+                .addGap(243, 243, 243)
+                .addComponent(jRadioButton2)
+                .addGap(236, 236, 236)
+                .addComponent(jRadioButton3)
+                .addGap(247, 247, 247)
+                .addComponent(jRadioButton4)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jRadioButton5)
+                .addGap(110, 110, 110))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(0, 0, 0)
-                .addComponent(jPanelGroupPets, javax.swing.GroupLayout.PREFERRED_SIZE, 435, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 37, Short.MAX_VALUE)
+                .addContainerGap()
+                .addComponent(jPanelGroupPets, javax.swing.GroupLayout.PREFERRED_SIZE, 355, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jRadioButton1)
+                    .addComponent(jRadioButton2)
+                    .addComponent(jRadioButton3)
+                    .addComponent(jRadioButton4)
+                    .addComponent(jRadioButton5))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 73, Short.MAX_VALUE)
                 .addComponent(jPanel15, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
@@ -413,8 +500,8 @@ public class TelaCandidatos extends javax.swing.JFrame {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.ButtonGroup grupoOpcoesCandidatos;
     private javax.swing.JButton jButton1;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel15;
@@ -422,7 +509,6 @@ public class TelaCandidatos extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel22;
@@ -433,8 +519,10 @@ public class TelaCandidatos extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel27;
     private javax.swing.JLabel jLabel28;
     private javax.swing.JLabel jLabel29;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel30;
+    private javax.swing.JLabel jLabel31;
+    private javax.swing.JLabel jLabel32;
+    private javax.swing.JLabel jLabel33;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel11;
@@ -442,6 +530,9 @@ public class TelaCandidatos extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel13;
     private javax.swing.JPanel jPanel14;
     private javax.swing.JPanel jPanel15;
+    private javax.swing.JPanel jPanel16;
+    private javax.swing.JPanel jPanel17;
+    private javax.swing.JPanel jPanel18;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
@@ -450,10 +541,26 @@ public class TelaCandidatos extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
-    private javax.swing.JPanel jPanelCardPet;
+    private javax.swing.JPanel jPanelCardPe5;
     private javax.swing.JPanel jPanelCardPet1;
     private javax.swing.JPanel jPanelCardPet2;
     private javax.swing.JPanel jPanelCardPet3;
+    private javax.swing.JPanel jPanelCardPet4;
     private javax.swing.JPanel jPanelGroupPets;
+    private javax.swing.JRadioButton jRadioButton1;
+    private javax.swing.JRadioButton jRadioButton2;
+    private javax.swing.JRadioButton jRadioButton3;
+    private javax.swing.JRadioButton jRadioButton4;
+    private javax.swing.JRadioButton jRadioButton5;
+    private javax.swing.JLabel lblTituloPet1;
+    private javax.swing.JLabel lblTituloPet2;
+    private javax.swing.JLabel lblTituloPet3;
+    private javax.swing.JLabel lblTituloPet4;
+    private javax.swing.JLabel lblTituloPet5;
     // End of variables declaration//GEN-END:variables
+    private JLabel listaTitulos[] = {
+        lblTituloPet1, lblTituloPet2,
+        lblTituloPet3, lblTituloPet4,
+        lblTituloPet5
+    };
 }

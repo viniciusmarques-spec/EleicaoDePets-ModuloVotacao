@@ -3,12 +3,12 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.mycompany.modulovotacao.view;
-
+import  com.formdev.flatlaf.intellijthemes.FlatArcIJTheme;
 /**
  *
  * @author vinicius
  */
-public class TelaComprovacao extends javax.swing.JFrame {
+public class TelaComprovacao extends javax.swing.JInternalFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaComprovacao.class.getName());
 
@@ -16,6 +16,7 @@ public class TelaComprovacao extends javax.swing.JFrame {
      * Creates new form TelaComprovacao
      */
     public TelaComprovacao() {
+        FlatArcIJTheme.setup();
         initComponents();
     }
 
@@ -31,7 +32,7 @@ public class TelaComprovacao extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
+        btnVoltar = new javax.swing.JButton();
         jPanel4 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
@@ -41,8 +42,7 @@ public class TelaComprovacao extends javax.swing.JFrame {
         jPanel5 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setResizable(false);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jPanel1.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(0, 0, 0)));
 
@@ -55,10 +55,10 @@ public class TelaComprovacao extends javax.swing.JFrame {
         jPanel3Layout.rowHeights = new int[] {45, 20, -20};
         jPanel3.setLayout(jPanel3Layout);
 
-        jButton1.setFont(new java.awt.Font("SansSerif", 0, 36)); // NOI18N
-        jButton1.setText("Voltar");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
-        jPanel3.add(jButton1, new java.awt.GridBagConstraints());
+        btnVoltar.setFont(new java.awt.Font("SansSerif", 0, 36)); // NOI18N
+        btnVoltar.setText("Voltar");
+        btnVoltar.addActionListener(this::btnVoltarActionPerformed);
+        jPanel3.add(btnVoltar, new java.awt.GridBagConstraints());
 
         jPanel2.setLayout(new java.awt.GridLayout(2, 2, 15, 20));
 
@@ -109,37 +109,16 @@ public class TelaComprovacao extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
+        
+    }//GEN-LAST:event_btnVoltarActionPerformed
 
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new TelaComprovacao().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
+    private javax.swing.JButton btnVoltar;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;

@@ -3,34 +3,63 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.mycompany.modulovotacao.view;
-import com.mycompany.modulovotacao.controller.DAOCandidato;
-import com.mycompany.modulovotacao.model.DTOCandidato;
+import com.mycompany.modulovotacao.controller.dao.DAOCandidato;
+import com.mycompany.modulovotacao.controller.dto.DTOCandidato;
+import com.mycompany.modulovotacao.controller.dto.DTOEleitor;
 import java.util.ArrayList;
 /**
  *
  * @author vinicius
  */
-public class MainPage extends javax.swing.JFrame {
+public class TelaVotacao extends javax.swing.JFrame {
+    private DTOCandidato candidatoEscolhido;
+    private DTOEleitor eleitorAtual;
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainPage.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaVotacao.class.getName());
 
     /**
      * Creates new form MainPage
      */
-    public MainPage() {
+    public TelaVotacao() {
         initComponents();
+        setSize(1280, 720);
+        exibirTelaLogin();
         try{
             DAOCandidato dc = new DAOCandidato();
-            ArrayList<DTOCandidato> lista = dc.listarCandidatos();
-            for(DTOCandidato candidato : lista){
-                System.out.println(candidato.getNomePet());
-            }
+            //ArrayList<DTOCandidato> lista = dc.listarCandidatos();
+            //for(DTOCandidato candidato : lista){
+                //System.out.println(candidato.getNomePet());
+            //}
 
         }catch(Exception e){
             System.out.println(e.getMessage());
         }
     }
 
+    public void exibirTelaLogin(){
+        TelaLogin telaLogin = new TelaLogin();
+        telaLogin.setVisible(true);
+        JDesktopMDI.add(telaLogin);
+    }
+    
+    public void exibirTelaCandidatos(){
+        TelaCandidatos telaCandidatos = new TelaCandidatos();
+        telaCandidatos.setVisible(true);
+        JDesktopMDI.add(telaCandidatos);
+    }
+    
+    public void exibirTelaConfirmacao(){
+        TelaConfirmacao telaConfirmacao = new TelaConfirmacao(candidatoEscolhido, eleitorAtual);
+        telaConfirmacao.setVisible(true);
+        JDesktopMDI.add(telaConfirmacao);
+    }
+    
+    public void exibirTelaComprovacao(){
+        TelaComprovacao telaComprovacao = new TelaComprovacao();
+        telaComprovacao.setVisible(true);
+        JDesktopMDI.add(telaComprovacao);
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -40,17 +69,32 @@ public class MainPage extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        JDesktopMDI = new javax.swing.JDesktopPane();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Modulo de votacao");
+        setName("telaPrincipal"); // NOI18N
+
+        javax.swing.GroupLayout JDesktopMDILayout = new javax.swing.GroupLayout(JDesktopMDI);
+        JDesktopMDI.setLayout(JDesktopMDILayout);
+        JDesktopMDILayout.setHorizontalGroup(
+            JDesktopMDILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 400, Short.MAX_VALUE)
+        );
+        JDesktopMDILayout.setVerticalGroup(
+            JDesktopMDILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 300, Short.MAX_VALUE)
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(JDesktopMDI)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(JDesktopMDI)
         );
 
         pack();
@@ -78,9 +122,10 @@ public class MainPage extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new MainPage().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new TelaVotacao().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JDesktopPane JDesktopMDI;
     // End of variables declaration//GEN-END:variables
 }

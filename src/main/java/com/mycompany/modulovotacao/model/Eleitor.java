@@ -8,27 +8,17 @@ package com.mycompany.modulovotacao.model;
  *
  * @author vinicius
  */
-public class DTOEleitor {
+public class Eleitor {
     private int idEleitor;
     private String matricula;
     private String senha;
     private boolean jaVotou;
 
-    public DTOEleitor(int idEleitor, String matricula, String senha, boolean jaVotou) {
+    public Eleitor(int idEleitor, String matricula, String senha, boolean jaVotou) {
         this.idEleitor = idEleitor;
         this.matricula = matricula;
         this.senha = senha;
         this.jaVotou = jaVotou;
-    }
-    
-    public boolean validarCredenciais() {
-        //boolean
-        return jaVotou;
-    }
-
-    public void consultarSituacaoVoto() {
-        //boolean
-        return;
     }
 
     public int getIdEleitor() {
@@ -46,5 +36,6 @@ public class DTOEleitor {
     public boolean isJaVotou() {
         return jaVotou;
     }
+    
     
 }

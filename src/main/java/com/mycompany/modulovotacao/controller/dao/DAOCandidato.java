@@ -2,9 +2,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.mycompany.modulovotacao.controller;
-import com.mycompany.modulovotacao.model.DTOCandidato;
+package com.mycompany.modulovotacao.controller.dao;
+import com.mycompany.modulovotacao.controller.dto.DTOCandidato;
 import com.mycompany.modulovotacao.controller.ConexaoBanco;
+import com.mycompany.modulovotacao.controller.ConexaoBanco;
+import com.mycompany.modulovotacao.model.Candidato;
 import java.sql.SQLException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -15,8 +17,8 @@ import java.util.ArrayList;
  * @author vinicius
  */
 public class DAOCandidato {
-    public ArrayList<DTOCandidato> listarCandidatos() throws SQLException{
-        ArrayList<DTOCandidato> candidatos = new ArrayList<>();
+    public ArrayList<Candidato> listarCandidatos() throws SQLException{
+        ArrayList<Candidato> candidatos = new ArrayList<>();
         String SQLstring = "SELECT * from candidato";
         Connection con = null;
         try{
@@ -24,7 +26,7 @@ public class DAOCandidato {
            PreparedStatement ps = con.prepareStatement(SQLstring);
            ResultSet rs = ps.executeQuery();
            while(rs.next()){
-               DTOCandidato candidato = new DTOCandidato(
+               Candidato candidato = new Candidato(
                 rs.getInt("idcandidato"),
                 rs.getString("nome_pet"),
                 rs.getString("nome_responsavel"),
@@ -43,8 +45,8 @@ public class DAOCandidato {
         }
     }
     
-    public DTOCandidato buscarPorId(int idEleitor) throws SQLException{
-        DTOCandidato candidato = null;
+    public Candidato buscarPorId(int idEleitor) throws SQLException{
+        Candidato candidato = null;
         String SQLstring = "SELECT * from candidato WHERE idcandidato = ?";
         Connection con = null;
         try{
@@ -69,6 +71,7 @@ public class DAOCandidato {
         }
     }
     
+    /*
     public boolean validarCandidato(int idEleitor) throws SQLException{
         DTOCandidato candidato = null;
         try{
@@ -78,4 +81,5 @@ public class DAOCandidato {
             throw new SQLException("Erro no DAOCANDIDATO");
         }
     }
+    */
 }

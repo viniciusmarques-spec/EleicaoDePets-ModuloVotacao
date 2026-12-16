@@ -8,24 +8,19 @@ package com.mycompany.modulovotacao.model;
  *
  * @author vinicius
  */
-public class DTOCandidato {
+public class Candidato {
     private int idCandidato;
     private String nomePet;
     private String nomeResponsavel;
     private String fotografia;
     private boolean ativo;
 
-    public DTOCandidato(int idCandidato, String nomePet, String nomeResponsavel, String fotografia, boolean ativo) {
+    public Candidato(int idCandidato, String nomePet, String nomeResponsavel, String fotografia, boolean ativo) {
         this.idCandidato = idCandidato;
         this.nomePet = nomePet;
         this.nomeResponsavel = nomeResponsavel;
         this.fotografia = fotografia;
         this.ativo = ativo;
-    }
-    
-    public void consultarDisponibilidade() {
-        //boolean
-        return;
     }
 
     public int getIdCandidato() {
@@ -47,4 +42,6 @@ public class DTOCandidato {
     public boolean isAtivo() {
         return ativo;
     }
+    
+    
 }

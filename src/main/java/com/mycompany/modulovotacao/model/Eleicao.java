@@ -9,13 +9,13 @@ import java.time.*;
  *
  * @author vinicius
  */
-public class DTOEleicao {
+public class Eleicao {
     private int idEleicao;
     private LocalDateTime dataInicio;
     private LocalDateTime dataFim;
     private String situacao;
 
-    public DTOEleicao(int idEleicao, LocalDateTime dataInicio, LocalDateTime dataFim, String situacao) {
+    public Eleicao(int idEleicao, LocalDateTime dataInicio, LocalDateTime dataFim, String situacao) {
         this.idEleicao = idEleicao;
         this.dataInicio = dataInicio;
         this.dataFim = dataFim;

@@ -2,9 +2,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.mycompany.modulovotacao.controller;
+package com.mycompany.modulovotacao.controller.dao;
 import com.mycompany.modulovotacao.controller.ConexaoBanco;
-import com.mycompany.modulovotacao.model.DTOEleicao;
+import com.mycompany.modulovotacao.controller.ConexaoBanco;
+import com.mycompany.modulovotacao.model.Eleicao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -16,15 +17,13 @@ import java.time.LocalDateTime;
  * @author vinicius
  */
 public class DAOEleicao {
-    public String consultarSituacao(DTOEleicao el) throws SQLException{
-        int idEleicao = el.getIdEleicao();
-        DTOEleicao eleicao = null;
-        String SQLstring = "SELECT * from eleicao WHERE ideleicao = ?";
+    public Eleicao consultarSituacao() throws SQLException{
+        Eleicao eleicao = null;
+        String SQLstring = "SELECT * from eleicao";
         Connection con = null;
         try{
            con = new ConexaoBanco().conecta();
            PreparedStatement ps = con.prepareStatement(SQLstring);
-           ps.setInt(1, idEleicao);
            ResultSet rs = ps.executeQuery();
            /*
            while(rs.next()){
@@ -38,12 +37,18 @@ public class DAOEleicao {
            }
            */
            new ConexaoBanco().desconecta(con);
-           return rs.getString("situacao");
+           return new Eleicao(
+                rs.getInt("ideleicao"),
+                rs.getObject("data_abertura", LocalDateTime.class),
+                rs.getObject("dataencerramento", LocalDateTime.class),
+                rs.getString("situacao")
+           );
         } catch (SQLException e){
             throw new SQLException("Erro no DAOCANDIDATO");
         }
     }
     
+    /*
     public boolean verificarSeEstaAberta(DTOEleicao el) throws SQLException{
         int idEleicao = el.getIdEleicao();
         DTOEleicao eleicao = null;
@@ -70,4 +75,5 @@ public class DAOEleicao {
             throw new SQLException("Erro no DAOCANDIDATO");
         }
     }
+    */
 }

@@ -1,5 +1,10 @@
 package com.mycompany.modulovotacao.view;
-
+import  com.formdev.flatlaf.intellijthemes.FlatArcIJTheme;
+import com.mycompany.modulovotacao.controller.ControladorVotacao;
+import com.mycompany.modulovotacao.controller.dto.DTOCandidato;
+import com.mycompany.modulovotacao.controller.dto.DTOEleitor;
+import java.sql.SQLException;
+import javax.swing.JOptionPane;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -9,14 +14,19 @@ package com.mycompany.modulovotacao.view;
  *
  * @author vinicius
  */
-public class TelaConfirmacao extends javax.swing.JFrame {
+public class TelaConfirmacao extends javax.swing.JInternalFrame {
+    private DTOCandidato candidatoEscolhido;
+    private DTOEleitor eleitorAtual;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaConfirmacao.class.getName());
 
     /**
      * Creates new form TelaConfirmacao
      */
-    public TelaConfirmacao() {
+    public TelaConfirmacao(DTOCandidato candidatoEscolhido, DTOEleitor eleitorAtual) {
+        this.candidatoEscolhido = candidatoEscolhido;
+        this.eleitorAtual = eleitorAtual;
+        FlatArcIJTheme.setup();
         initComponents();
     }
 
@@ -39,13 +49,13 @@ public class TelaConfirmacao extends javax.swing.JFrame {
         jPanel14 = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        btnConfirmar = new javax.swing.JButton();
+        btnCancelar = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jPanelCardPet3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
@@ -101,15 +111,17 @@ public class TelaConfirmacao extends javax.swing.JFrame {
         jPanel2Layout.rowHeights = new int[] {90, 50, -40};
         jPanel2.setLayout(jPanel2Layout);
 
-        jButton1.setBackground(new java.awt.Color(51, 204, 0));
-        jButton1.setFont(new java.awt.Font("SansSerif", 0, 36)); // NOI18N
-        jButton1.setText("Confirmar");
-        jPanel2.add(jButton1, new java.awt.GridBagConstraints());
+        btnConfirmar.setBackground(new java.awt.Color(51, 204, 0));
+        btnConfirmar.setFont(new java.awt.Font("SansSerif", 0, 36)); // NOI18N
+        btnConfirmar.setText("Confirmar");
+        btnConfirmar.addActionListener(this::btnConfirmarActionPerformed);
+        jPanel2.add(btnConfirmar, new java.awt.GridBagConstraints());
 
-        jButton2.setBackground(new java.awt.Color(255, 0, 0));
-        jButton2.setFont(new java.awt.Font("SansSerif", 0, 36)); // NOI18N
-        jButton2.setText("Cancelar");
-        jPanel2.add(jButton2, new java.awt.GridBagConstraints());
+        btnCancelar.setBackground(new java.awt.Color(255, 0, 0));
+        btnCancelar.setFont(new java.awt.Font("SansSerif", 0, 36)); // NOI18N
+        btnCancelar.setText("Cancelar");
+        btnCancelar.addActionListener(this::btnCancelarActionPerformed);
+        jPanel2.add(btnCancelar, new java.awt.GridBagConstraints());
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -171,15 +183,38 @@ public class TelaConfirmacao extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnConfirmarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConfirmarActionPerformed
+        ControladorVotacao controlador = new ControladorVotacao();
+        
+        try{
+            controlador.confirmarVoto(
+                    eleitorAtual.idEleitor,
+                    candidatoEscolhido.idCandidato
+            );
+            TelaVotacao telaPrincipal = (TelaVotacao) getTopLevelAncestor();
+            telaPrincipal.exibirTelaLogin();
+            dispose();
+        } catch(SQLException e){
+            JOptionPane.showMessageDialog(this,null, e.getMessage() ,JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnConfirmarActionPerformed
+
+    private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
+        TelaVotacao telaPrincipal = (TelaVotacao) getTopLevelAncestor();
+        telaPrincipal.exibirTelaCandidatos();
+        dispose();
+    }//GEN-LAST:event_btnCancelarActionPerformed
+
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
+    //public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
          */
+    /*
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {
@@ -190,15 +225,16 @@ public class TelaConfirmacao extends javax.swing.JFrame {
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
+    */
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new TelaConfirmacao().setVisible(true));
-    }
+    //    java.awt.EventQueue.invokeLater(() -> new TelaConfirmacao().setVisible(true));
+    //}
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
+    private javax.swing.JButton btnCancelar;
+    private javax.swing.JButton btnConfirmar;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel26;
     private javax.swing.JLabel jLabel27;
