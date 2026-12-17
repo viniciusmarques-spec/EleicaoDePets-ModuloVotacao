@@ -168,9 +168,10 @@ public class TelaLogin extends javax.swing.JInternalFrame {
             telaPrincipal.exibirTelaCandidatos();
             dispose();
         } catch (SQLException e){
-            JOptionPane.showMessageDialog(this,null, e.getMessage() ,JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, e.getMessage(), "" ,JOptionPane.ERROR_MESSAGE);
         } catch (Exception e){
-            JOptionPane.showMessageDialog(this,null, e.getMessage() ,JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this, e.getMessage(), " " ,JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnEntrarActionPerformed
 

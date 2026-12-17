@@ -34,7 +34,7 @@ public class DAOEleitor {
                     //rs.getString("curso"),
                     //rs.getString("descricao"),
                     //rs.getString("foto"),
-                    rs.getBoolean("apto")
+                    !rs.getBoolean("apto")
                     //rs.getInt("eleicao_ideleicao")
                );
            }
@@ -64,13 +64,14 @@ public class DAOEleitor {
            PreparedStatement ps = con.prepareStatement(SQLstring);
            ps.setInt(1, idEleitor);
            ResultSet rs = ps.executeQuery();
+           rs.next();
            eleitorBuscado = new Eleitor(
                 rs.getInt("ideleitor"),
                 rs.getString("matricula"),
                 //rs.getString("nome")
                 rs.getString("senha"),
                 //rs.getString("curso"),
-                rs.getBoolean("apto")
+                !rs.getBoolean("apto")
                 //rs.getInt("eleicao_ideleicao")
            );
            

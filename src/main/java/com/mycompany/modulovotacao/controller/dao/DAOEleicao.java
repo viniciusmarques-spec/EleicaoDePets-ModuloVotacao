@@ -36,15 +36,18 @@ public class DAOEleicao {
                );
            }
            */
-           new ConexaoBanco().desconecta(con);
-           return new Eleicao(
+           rs.next();
+           eleicao = new Eleicao(
                 rs.getInt("ideleicao"),
                 rs.getObject("data_abertura", LocalDateTime.class),
                 rs.getObject("dataencerramento", LocalDateTime.class),
                 rs.getString("situacao")
            );
-        } catch (SQLException e){
-            throw new SQLException("Erro no DAOCANDIDATO");
+           new ConexaoBanco().desconecta(con);
+           return eleicao;
+        } catch (SQLException e){         
+            System.out.println(e.getMessage());
+            throw new SQLException("Erro no DAOELEICAO");
         }
     }
     

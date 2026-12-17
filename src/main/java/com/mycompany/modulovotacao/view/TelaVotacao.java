@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.mycompany.modulovotacao.view;
+import com.formdev.flatlaf.intellijthemes.FlatArcIJTheme;
+import com.formdev.flatlaf.FlatDarkLaf;
 import com.mycompany.modulovotacao.controller.dao.DAOCandidato;
 import com.mycompany.modulovotacao.controller.dto.DTOCandidato;
 import com.mycompany.modulovotacao.controller.dto.DTOEleitor;
@@ -21,11 +23,12 @@ public class TelaVotacao extends javax.swing.JFrame {
      * Creates new form MainPage
      */
     public TelaVotacao() {
+        FlatDarkLaf.setup();
         initComponents();
-        setSize(1280, 720);
+        setExtendedState(MAXIMIZED_BOTH);
         exibirTelaLogin();
         try{
-            DAOCandidato dc = new DAOCandidato();
+            //DAOCandidato dc = new DAOCandidato();
             //ArrayList<DTOCandidato> lista = dc.listarCandidatos();
             //for(DTOCandidato candidato : lista){
                 //System.out.println(candidato.getNomePet());
