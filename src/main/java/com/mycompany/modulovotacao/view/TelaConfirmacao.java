@@ -3,7 +3,12 @@ import  com.formdev.flatlaf.intellijthemes.FlatArcIJTheme;
 import com.mycompany.modulovotacao.controller.ControladorVotacao;
 import com.mycompany.modulovotacao.controller.dto.DTOCandidato;
 import com.mycompany.modulovotacao.controller.dto.DTOEleitor;
+import com.mycompany.modulovotacao.controller.dto.DTOImagem;
+import com.mycompany.modulovotacao.controller.dto.DTOVoto;
+import java.awt.Image;
+import java.net.URL;
 import java.sql.SQLException;
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -15,6 +20,7 @@ import javax.swing.JOptionPane;
  * @author vinicius
  */
 public class TelaConfirmacao extends javax.swing.JInternalFrame {
+    private TelaCandidatos pai;
     private DTOCandidato candidatoEscolhido;
     private DTOEleitor eleitorAtual;
     
@@ -23,11 +29,30 @@ public class TelaConfirmacao extends javax.swing.JInternalFrame {
     /**
      * Creates new form TelaConfirmacao
      */
-    public TelaConfirmacao(DTOCandidato candidatoEscolhido, DTOEleitor eleitorAtual) {
+    public TelaConfirmacao(TelaCandidatos pai, DTOCandidato candidatoEscolhido, DTOEleitor eleitorAtual) {
+        this.pai = pai;
         this.candidatoEscolhido = candidatoEscolhido;
         this.eleitorAtual = eleitorAtual;
         FlatArcIJTheme.setup();
         initComponents();
+        ImageIcon tempIcone = null;
+        DTOImagem imagem = candidatoEscolhido.fotografia;
+        if(imagem.dados instanceof String){
+            URL url = getClass().getResource("/imagens/" + imagem.dados);
+            tempIcone = new ImageIcon(url);
+        }
+        if(imagem.dados instanceof byte[]){
+                tempIcone = new ImageIcon((byte[])imagem.dados);
+        }
+            
+        if(tempIcone != null ){
+            Image image = tempIcone.getImage().getScaledInstance(240, 240, Image.SCALE_SMOOTH);
+            lblImagemPet.setIcon(new ImageIcon(image));
+        }
+        
+        lblTituloPet.setText(candidatoEscolhido.nomePet);
+        lblResponsavel.setText("Raça:"+ candidatoEscolhido.raca);
+        txtDescricao.setText(candidatoEscolhido.descricao);
     }
 
     /**
@@ -41,13 +66,14 @@ public class TelaConfirmacao extends javax.swing.JInternalFrame {
 
         jPanel1 = new javax.swing.JPanel();
         jPanelCardPet3 = new javax.swing.JPanel();
-        jLabel26 = new javax.swing.JLabel();
+        lblImagemPet = new javax.swing.JLabel();
         jPanel13 = new javax.swing.JPanel();
-        jLabel27 = new javax.swing.JLabel();
-        jLabel28 = new javax.swing.JLabel();
-        jLabel29 = new javax.swing.JLabel();
+        lblResponsavel = new javax.swing.JLabel();
+        lblDescMisc = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        txtDescricao = new javax.swing.JTextArea();
         jPanel14 = new javax.swing.JPanel();
-        jLabel4 = new javax.swing.JLabel();
+        lblTituloPet = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         btnConfirmar = new javax.swing.JButton();
         btnCancelar = new javax.swing.JButton();
@@ -59,28 +85,39 @@ public class TelaConfirmacao extends javax.swing.JInternalFrame {
 
         jPanelCardPet3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
-        jLabel26.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/modulovotacao/view/images/cachorro.png"))); // NOI18N
-        jLabel26.setToolTipText("");
+        lblImagemPet.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/modulovotacao/view/images/cachorro.png"))); // NOI18N
+        lblImagemPet.setToolTipText("");
 
         jPanel13.setLayout(new javax.swing.BoxLayout(jPanel13, javax.swing.BoxLayout.Y_AXIS));
 
-        jLabel27.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
-        jLabel27.setText("Info: lorem ipsum");
-        jLabel27.setMaximumSize(new java.awt.Dimension(90, 12));
-        jPanel13.add(jLabel27);
+        lblResponsavel.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        lblResponsavel.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblResponsavel.setText("Responsável: ");
+        lblResponsavel.setMaximumSize(new java.awt.Dimension(400, 12));
+        jPanel13.add(lblResponsavel);
 
-        jLabel28.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
-        jLabel28.setText("Info: lorem ipsum");
-        jPanel13.add(jLabel28);
+        lblDescMisc.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        lblDescMisc.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblDescMisc.setText("Descricao: ");
+        lblDescMisc.setMaximumSize(new java.awt.Dimension(400, 12));
+        jPanel13.add(lblDescMisc);
 
-        jLabel29.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
-        jLabel29.setText("Info: lorem ipsum");
-        jPanel13.add(jLabel29);
+        jScrollPane1.setAlignmentX(0.0F);
+        jScrollPane1.setMaximumSize(new java.awt.Dimension(400, 32767));
 
-        jLabel4.setFont(new java.awt.Font("SansSerif", 0, 36)); // NOI18N
-        jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel4.setText("PET");
-        jPanel14.add(jLabel4);
+        txtDescricao.setColumns(20);
+        txtDescricao.setRows(3);
+        txtDescricao.setTabSize(3);
+        txtDescricao.setMaximumSize(new java.awt.Dimension(350, 2147483647));
+        jScrollPane1.setViewportView(txtDescricao);
+
+        jPanel13.add(jScrollPane1);
+
+        lblTituloPet.setFont(new java.awt.Font("SansSerif", 0, 36)); // NOI18N
+        lblTituloPet.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTituloPet.setText("PET");
+        lblTituloPet.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        jPanel14.add(lblTituloPet);
 
         javax.swing.GroupLayout jPanelCardPet3Layout = new javax.swing.GroupLayout(jPanelCardPet3);
         jPanelCardPet3.setLayout(jPanelCardPet3Layout);
@@ -88,21 +125,21 @@ public class TelaConfirmacao extends javax.swing.JInternalFrame {
             jPanelCardPet3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanelCardPet3Layout.createSequentialGroup()
                 .addGroup(jPanelCardPet3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jLabel26, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblImagemPet, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jPanel14, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanelCardPet3Layout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(jPanel13, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addGap(0, 1, Short.MAX_VALUE))
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         jPanelCardPet3Layout.setVerticalGroup(
             jPanelCardPet3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanelCardPet3Layout.createSequentialGroup()
-                .addComponent(jLabel26)
-                .addGap(5, 5, 5)
-                .addComponent(jPanel14, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblImagemPet)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel13, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jPanel14, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(jPanel13, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -163,7 +200,7 @@ public class TelaConfirmacao extends javax.swing.JInternalFrame {
                         .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 11, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jPanelCardPet3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(12, 12, 12)))
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -187,21 +224,22 @@ public class TelaConfirmacao extends javax.swing.JInternalFrame {
         ControladorVotacao controlador = new ControladorVotacao();
         
         try{
-            controlador.confirmarVoto(
+            DTOVoto voto = controlador.confirmarVoto(
                     eleitorAtual.idEleitor,
                     candidatoEscolhido.idCandidato
             );
+            pai.dispose();
             TelaVotacao telaPrincipal = (TelaVotacao) getTopLevelAncestor();
-            telaPrincipal.exibirTelaLogin();
+            telaPrincipal.exibirTelaComprovacao(voto, candidatoEscolhido);
             dispose();
         } catch(SQLException e){
-            JOptionPane.showMessageDialog(this,null, e.getMessage() ,JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this,e.getMessage(), null ,JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnConfirmarActionPerformed
 
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
-        TelaVotacao telaPrincipal = (TelaVotacao) getTopLevelAncestor();
-        telaPrincipal.exibirTelaCandidatos();
+        pai.confirmacaoAberta = false;
         dispose();
     }//GEN-LAST:event_btnCancelarActionPerformed
 
@@ -236,11 +274,6 @@ public class TelaConfirmacao extends javax.swing.JInternalFrame {
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnConfirmar;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel26;
-    private javax.swing.JLabel jLabel27;
-    private javax.swing.JLabel jLabel28;
-    private javax.swing.JLabel jLabel29;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel13;
     private javax.swing.JPanel jPanel14;
@@ -248,5 +281,11 @@ public class TelaConfirmacao extends javax.swing.JInternalFrame {
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanelCardPet3;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblDescMisc;
+    private javax.swing.JLabel lblImagemPet;
+    private javax.swing.JLabel lblResponsavel;
+    private javax.swing.JLabel lblTituloPet;
+    private javax.swing.JTextArea txtDescricao;
     // End of variables declaration//GEN-END:variables
 }

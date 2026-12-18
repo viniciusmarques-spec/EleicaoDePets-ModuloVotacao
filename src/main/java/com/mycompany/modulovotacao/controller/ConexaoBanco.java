@@ -9,7 +9,7 @@ import java.sql.*;
  * @author vinicius
  */
 public class ConexaoBanco {
-    private final String url = "jdbc:mysql://localhost:3307/mydb";
+    private final String url = "jdbc:mysql://localhost:3306/mydb";
     private final String user = "root";
     private final String password = "change-me";
     public Connection conecta() throws SQLException{

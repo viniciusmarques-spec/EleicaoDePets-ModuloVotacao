@@ -18,7 +18,7 @@ import java.sql.SQLException;
 public class DAOEleitor {
     public Eleitor buscarPorMatricula(String matricula) throws SQLException{
         Eleitor eleitorBuscado = null;
-        String SQLstring = "SELECT * from eleitor WHERE matricula = ?";
+        String SQLstring = "SELECT * from eleitores WHERE matricula = ?";
         Connection con = null;
         try{
            con = new ConexaoBanco().conecta();
@@ -27,13 +27,11 @@ public class DAOEleitor {
            ResultSet rs = ps.executeQuery();
            while(rs.next()){
                eleitorBuscado = new Eleitor(
-                    rs.getInt("ideleitor"),
+                    rs.getInt("ideleitores"),
                     rs.getString("matricula"),
-                    //rs.getString("nome")
                     rs.getString("senha"),
-                    //rs.getString("curso"),
-                    //rs.getString("descricao"),
-                    //rs.getString("foto"),
+                    rs.getString("nome"),
+                    rs.getString("curso"),
                     !rs.getBoolean("apto")
                     //rs.getInt("eleicao_ideleicao")
                );
@@ -41,7 +39,7 @@ public class DAOEleitor {
            new ConexaoBanco().desconecta(con);
            return eleitorBuscado;
         } catch (SQLException e){
-            throw new SQLException("Erro no DAOCANDIDATO");
+            throw new SQLException("Erro no DAOELEITOR", e);
         }
     }
     
@@ -57,7 +55,7 @@ public class DAOEleitor {
     
     public boolean verificarSeJaVotou(int idEleitor) throws SQLException{
         Eleitor eleitorBuscado = null;
-        String SQLstring = "SELECT * from eleitor WHERE ideleitor = ?";
+        String SQLstring = "SELECT * from eleitores WHERE ideleitores = ?";
         Connection con = null;
         try{
            con = new ConexaoBanco().conecta();
@@ -66,11 +64,11 @@ public class DAOEleitor {
            ResultSet rs = ps.executeQuery();
            rs.next();
            eleitorBuscado = new Eleitor(
-                rs.getInt("ideleitor"),
+                rs.getInt("ideleitores"),
                 rs.getString("matricula"),
-                //rs.getString("nome")
                 rs.getString("senha"),
-                //rs.getString("curso"),
+                rs.getString("nome"),
+                rs.getString("curso"),
                 !rs.getBoolean("apto")
                 //rs.getInt("eleicao_ideleicao")
            );
@@ -78,13 +76,13 @@ public class DAOEleitor {
            new ConexaoBanco().desconecta(con);
            return eleitorBuscado.isJaVotou();
         } catch (SQLException e){
-            throw new SQLException("Erro no DAOELEITOR");
+            throw new SQLException("Erro no DAOELEITOR", e);
         }
     }
     
     public int atualizarSituacaoVoto(int idEleitor) throws SQLException{
         Eleitor eleitorBuscado = null;
-        String SQLstring = "UPDATE eleitor SET apto = 0 WHERE ideleitor = ?";
+        String SQLstring = "UPDATE eleitores SET apto = 0 WHERE ideleitores = ?";
         Connection con = null;
         try{
            con = new ConexaoBanco().conecta();

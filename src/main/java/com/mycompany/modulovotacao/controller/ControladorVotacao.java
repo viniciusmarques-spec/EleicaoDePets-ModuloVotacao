@@ -22,11 +22,17 @@ import java.time.LocalDateTime;
  * @author vinicius
  */
 public class ControladorVotacao {
+    private static int idEleicaoAtual;
+    public static void init() throws SQLException{
+        DAOEleicao daoEleicao = new DAOEleicao();
+        idEleicaoAtual = daoEleicao.consultarSituacao().getIdEleicao();
+    }
     
     public DTOEleitor identificarEleitor(String matricula, String senha) throws SQLException, Exception{
         if(matricula.isBlank() && senha.isBlank()){
             
         }
+        
         DAOEleitor daoEleitor = new DAOEleitor();
         DAOEleicao daoEleicao = new DAOEleicao();
         Eleicao eleicao = daoEleicao.consultarSituacao();
@@ -41,13 +47,16 @@ public class ControladorVotacao {
         if(jaVotou){
             throw new Exception("Esse eleitor já votou anteriormente");
         }
+        if( !senha.equals(eleitor.getSenha())){
+            throw new Exception("Senha incorreta");
+        }
         return new DTOEleitor(eleitor);
     }
     
     public ArrayList<DTOCandidato> listarCandidatos() throws SQLException{
         DAOCandidato daoCandidato = new DAOCandidato();
         ArrayList<DTOCandidato> dtoCandidatos =  new ArrayList<>();
-        ArrayList<Candidato> listaCandidatos = daoCandidato.listarCandidatos();
+        ArrayList<Candidato> listaCandidatos = daoCandidato.listarCandidatos(idEleicaoAtual);
         for(Candidato candidato : listaCandidatos){
             dtoCandidatos.add(new DTOCandidato(candidato));
         }
@@ -65,8 +74,8 @@ public class ControladorVotacao {
         Eleicao eleicao = daoEleicao.consultarSituacao();
         int idEleicao = eleicao.getIdEleicao();
         return registrarVoto(new Voto(
-                idEleitor, 
                 idCandidato, 
+                idEleitor,
                 idEleicao, 
                 LocalDateTime.now()
         ));

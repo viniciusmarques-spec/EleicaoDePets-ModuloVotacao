@@ -11,16 +11,18 @@ package com.mycompany.modulovotacao.model;
 public class Candidato {
     private int idCandidato;
     private String nomePet;
-    private String nomeResponsavel;
-    private String fotografia;
-    private boolean ativo;
+    private String raca;
+    private String genero;
+    private String descricao;
+    private Imagem fotografia;
 
-    public Candidato(int idCandidato, String nomePet, String nomeResponsavel, String fotografia, boolean ativo) {
+    public Candidato(int idCandidato, String nomePet, String raca, String genero, String descricao, Imagem fotografia) {
         this.idCandidato = idCandidato;
         this.nomePet = nomePet;
-        this.nomeResponsavel = nomeResponsavel;
+        this.raca = raca;
+        this.genero = genero;
+        this.descricao = descricao;
         this.fotografia = fotografia;
-        this.ativo = ativo;
     }
 
     public int getIdCandidato() {
@@ -31,17 +33,24 @@ public class Candidato {
         return nomePet;
     }
 
-    public String getNomeResponsavel() {
-        return nomeResponsavel;
+    public String getRaca() {
+        return raca;
     }
 
-    public String getFotografia() {
+    public String getGenero() {
+        return genero;
+    }
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public Imagem getFotografia() {
         return fotografia;
     }
 
-    public boolean isAtivo() {
-        return ativo;
-    }
+
+
     
     
 }

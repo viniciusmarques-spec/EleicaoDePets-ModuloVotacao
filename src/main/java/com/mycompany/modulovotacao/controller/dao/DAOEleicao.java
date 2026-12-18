@@ -10,7 +10,9 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 
 /**
  *
@@ -25,28 +27,41 @@ public class DAOEleicao {
            con = new ConexaoBanco().conecta();
            PreparedStatement ps = con.prepareStatement(SQLstring);
            ResultSet rs = ps.executeQuery();
-           /*
-           while(rs.next()){
-               eleicao = new DTOEleicao(
-                    rs.getInt("ideleicao"),
-                    rs.getObject("data_abertura", LocalDateTime.class),
-                    rs.getObject("dataencerramento", LocalDateTime.class),
-                    //rs.getString("titulo"),
-                    rs.getString("situacao")
-               );
+
+           if(rs.next()){
+                eleicao = new Eleicao(
+                        rs.getInt("ideleicao"),
+                        rs.getObject("data_inicio", LocalDateTime.class), 
+                        rs.getObject("data_fim", LocalDateTime.class),
+                        rs.getString("status")
+                );
            }
-           */
-           rs.next();
-           eleicao = new Eleicao(
-                rs.getInt("ideleicao"),
-                rs.getObject("data_abertura", LocalDateTime.class),
-                rs.getObject("dataencerramento", LocalDateTime.class),
-                rs.getString("situacao")
-           );
            new ConexaoBanco().desconecta(con);
            return eleicao;
         } catch (SQLException e){         
-            System.out.println(e.getMessage());
+            throw new SQLException("Erro no DAOELEICAO", e);
+        }
+    }
+    
+    public ArrayList<Eleicao> listarEleicoes() throws SQLException{
+        ArrayList<Eleicao> eleicoes = null;
+        Connection conn = null;
+        String SQLString = "Select * from eleicao";
+        try {
+            conn = new ConexaoBanco().conecta();
+            PreparedStatement ps = conn.prepareStatement(SQLString);
+            ResultSet rs = ps.executeQuery();
+            while(rs.next()){
+                Eleicao eleicao = new Eleicao(
+                        rs.getInt("ideleicao"),
+                        rs.getObject("data_inicio", LocalDateTime.class), 
+                        rs.getObject("data_fim", LocalDateTime.class),
+                        rs.getString("status")
+                );
+                eleicoes.add(eleicao);
+            }
+            return eleicoes;
+        } catch (SQLException e) {
             throw new SQLException("Erro no DAOELEICAO");
         }
     }
@@ -78,5 +93,5 @@ public class DAOEleicao {
             throw new SQLException("Erro no DAOCANDIDATO");
         }
     }
-    */
+*/
 }

@@ -5,17 +5,21 @@
 package com.mycompany.modulovotacao.view;
 import com.formdev.flatlaf.intellijthemes.FlatArcIJTheme;
 import com.formdev.flatlaf.FlatDarkLaf;
+import com.mycompany.modulovotacao.controller.ControladorVotacao;
 import com.mycompany.modulovotacao.controller.dao.DAOCandidato;
 import com.mycompany.modulovotacao.controller.dto.DTOCandidato;
 import com.mycompany.modulovotacao.controller.dto.DTOEleitor;
+import com.mycompany.modulovotacao.controller.dto.DTOVoto;
+import java.beans.PropertyVetoException;
 import java.util.ArrayList;
+import javax.swing.JInternalFrame;
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
 /**
  *
  * @author vinicius
  */
 public class TelaVotacao extends javax.swing.JFrame {
-    private DTOCandidato candidatoEscolhido;
-    private DTOEleitor eleitorAtual;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaVotacao.class.getName());
 
@@ -23,6 +27,12 @@ public class TelaVotacao extends javax.swing.JFrame {
      * Creates new form MainPage
      */
     public TelaVotacao() {
+        try {
+            ControladorVotacao.init();
+        } catch (Exception e) {
+            
+        }
+
         FlatDarkLaf.setup();
         initComponents();
         setExtendedState(MAXIMIZED_BOTH);
@@ -43,26 +53,46 @@ public class TelaVotacao extends javax.swing.JFrame {
         TelaLogin telaLogin = new TelaLogin();
         telaLogin.setVisible(true);
         JDesktopMDI.add(telaLogin);
+        centralizarJInternalFrame(telaLogin);
     }
     
-    public void exibirTelaCandidatos(){
-        TelaCandidatos telaCandidatos = new TelaCandidatos();
+    public void exibirTelaCandidatos(DTOEleitor eleitorAtual){
+        TelaCandidatos telaCandidatos = new TelaCandidatos(eleitorAtual);
         telaCandidatos.setVisible(true);
         JDesktopMDI.add(telaCandidatos);
+        centralizarJInternalFrame(telaCandidatos);
     }
     
-    public void exibirTelaConfirmacao(){
-        TelaConfirmacao telaConfirmacao = new TelaConfirmacao(candidatoEscolhido, eleitorAtual);
+    public void exibirTelaConfirmacao(TelaCandidatos pai, DTOEleitor eleitorAtual, DTOCandidato candidatoEscolhido){
+        TelaConfirmacao telaConfirmacao = new TelaConfirmacao( pai, candidatoEscolhido, eleitorAtual);
         telaConfirmacao.setVisible(true);
         JDesktopMDI.add(telaConfirmacao);
+        centralizarJInternalFrame(telaConfirmacao);
     }
     
-    public void exibirTelaComprovacao(){
-        TelaComprovacao telaComprovacao = new TelaComprovacao();
+    public void exibirTelaComprovacao(DTOVoto voto, DTOCandidato candidatoEscolhido){
+        TelaComprovacao telaComprovacao = new TelaComprovacao(voto, candidatoEscolhido);
         telaComprovacao.setVisible(true);
         JDesktopMDI.add(telaComprovacao);
+        centralizarJInternalFrame(telaComprovacao);
     }
     
+    
+    public void centralizarJInternalFrame(JInternalFrame frame){
+        SwingUtilities.invokeLater(() -> {
+            frame.setLocation(
+                (JDesktopMDI.getWidth() - frame.getWidth()) / 2,
+                (JDesktopMDI.getHeight() - frame.getHeight()) / 2
+            );
+            frame.moveToFront();
+
+            try {
+                frame.setSelected(true);
+            } catch (PropertyVetoException e) {
+                e.printStackTrace();
+            }
+        });
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

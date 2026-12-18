@@ -7,28 +7,39 @@ package com.mycompany.modulovotacao.view;
 import  com.formdev.flatlaf.intellijthemes.FlatArcIJTheme;
 import com.mycompany.modulovotacao.controller.ControladorVotacao;
 import com.mycompany.modulovotacao.controller.dto.DTOCandidato;
+import com.mycompany.modulovotacao.controller.dto.DTOEleitor;
+import com.mycompany.modulovotacao.controller.dto.DTOImagem;
+import java.net.URL;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.List;
+import javax.swing.ImageIcon;
 import javax.swing.JLabel;
+import java.awt.Image;
 import javax.swing.JOptionPane;
+import javax.swing.JTextArea;
 /**
  *
  * @author 202412030005
  */
 public class TelaCandidatos extends javax.swing.JInternalFrame {
+    DTOEleitor eleitorAtual;
+    boolean confirmacaoAberta;
     ArrayList<DTOCandidato> candidatos;
     /**
      * Creates new form TelaCandidatoss
      */
     
     
-    public TelaCandidatos() {
+    public TelaCandidatos(DTOEleitor eleitorAtual) {
+        this.eleitorAtual = eleitorAtual;
         ControladorVotacao controlador = new ControladorVotacao();
         try{
             candidatos = controlador.listarCandidatos();
             
         } catch(SQLException e){
-            JOptionPane.showMessageDialog(this,null, e.getMessage() ,JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this, e.getMessage(), null ,JOptionPane.ERROR_MESSAGE);
             TelaVotacao telaPrincipal = (TelaVotacao) getTopLevelAncestor();
             telaPrincipal.exibirTelaLogin();
             dispose();
@@ -36,7 +47,85 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
         FlatArcIJTheme.setup();
 
         initComponents();
-        setSize(1280, 720);
+        initCustomVars();
+        preencherTitulos();
+        preencherResponsaveis();
+        preencherDescricoes();
+        preencherFotos();
+        //setSize(1280, 720);
+    }
+    
+    private int getRadioIndex(){
+        if(radio1.isSelected()){
+            return 0;
+        }
+        if(radio2.isSelected()){
+            return 1;
+        }
+        if(radio3.isSelected()){
+            return 2;
+        }
+        if(radio4.isSelected()){
+            return 3;
+        }
+        if(radio5.isSelected()){
+            return 4;
+        }
+        
+        return -1;
+    }
+    
+    private void preencherTitulos(){
+        int i = 0;
+        for(JLabel tituloJLabel : listaTitulos){
+            DTOCandidato candidato = candidatos.get(i);
+            tituloJLabel.setText(candidato.nomePet);
+            i++;
+        }
+    }
+    
+    private void preencherResponsaveis(){
+        int i = 0;
+        for(JLabel responsavelJLabel : listaResponsaveis){
+            DTOCandidato candidato = candidatos.get(i);
+            responsavelJLabel.setText( "Raça: "+candidato.raca);
+            i++;
+        }
+    }
+    
+    private void preencherDescricoes(){
+        int i = 0;
+        for(JTextArea descricaoJLabel : listaDescricoes){
+            DTOCandidato candidato = candidatos.get(i);
+            descricaoJLabel.setText(candidato.descricao);
+            i++;
+        }
+    }
+    
+    private void preencherFotos(){
+        int i = 0;
+        for(JLabel imagemLabel : listaImagensLabels){
+            ImageIcon tempIcone = null;
+            DTOCandidato candidato = candidatos.get(i);
+            DTOImagem imagem = candidato.fotografia;
+            if(imagem.dados instanceof String){
+                URL url = getClass().getResource("/imagens/" + imagem.dados);
+                if(url == null){
+                    i++;
+                    continue;
+                }
+                tempIcone = new ImageIcon(url);
+            }
+            if(imagem.dados instanceof byte[]){
+                tempIcone = new ImageIcon((byte[])imagem.dados);
+            }
+            
+            if(tempIcone != null ){
+                Image image = tempIcone.getImage().getScaledInstance(240, 240, Image.SCALE_SMOOTH);
+                imagemLabel.setIcon(new ImageIcon(image));
+            }
+            i++;
+        }
     }
     
     /**
@@ -58,38 +147,48 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
         jPanelCardPet1 = new javax.swing.JPanel();
         lblImagemPet1 = new javax.swing.JLabel();
         jPanel17 = new javax.swing.JPanel();
-        jLabel31 = new javax.swing.JLabel();
+        lblResponsavel1 = new javax.swing.JLabel();
+        lblDescMisc = new javax.swing.JLabel();
+        txtDescricao1 = new javax.swing.JTextArea();
         jPanel18 = new javax.swing.JPanel();
         lblTituloPet1 = new javax.swing.JLabel();
         jPanelCardPet2 = new javax.swing.JPanel();
         lblImagemPet2 = new javax.swing.JLabel();
         jPanel13 = new javax.swing.JPanel();
-        jLabel27 = new javax.swing.JLabel();
+        lblResponsavel2 = new javax.swing.JLabel();
+        lblDescMisc1 = new javax.swing.JLabel();
+        txtDescricao2 = new javax.swing.JTextArea();
         jPanel14 = new javax.swing.JPanel();
         lblTituloPet2 = new javax.swing.JLabel();
         jPanelCardPet3 = new javax.swing.JPanel();
         lblImagemPet3 = new javax.swing.JLabel();
         jPanel10 = new javax.swing.JPanel();
-        jLabel23 = new javax.swing.JLabel();
+        lblResponsavel3 = new javax.swing.JLabel();
+        lblDescMisc2 = new javax.swing.JLabel();
+        txtDescricao3 = new javax.swing.JTextArea();
         jPanel11 = new javax.swing.JPanel();
         lblTituloPet3 = new javax.swing.JLabel();
         jPanelCardPet4 = new javax.swing.JPanel();
         lblImagemPet4 = new javax.swing.JLabel();
         jPanel7 = new javax.swing.JPanel();
-        jLabel19 = new javax.swing.JLabel();
+        lblResponsavel4 = new javax.swing.JLabel();
+        lblDescMisc3 = new javax.swing.JLabel();
+        txtDescricao4 = new javax.swing.JTextArea();
         jPanel8 = new javax.swing.JPanel();
         lblTituloPet4 = new javax.swing.JLabel();
-        jPanelCardPe5 = new javax.swing.JPanel();
+        jPanelCardPet5 = new javax.swing.JPanel();
         lblImagemPet5 = new javax.swing.JLabel();
-        jPanel5 = new javax.swing.JPanel();
-        jLabel15 = new javax.swing.JLabel();
-        jPanel4 = new javax.swing.JPanel();
+        jPanel9 = new javax.swing.JPanel();
+        lblResponsavel5 = new javax.swing.JLabel();
+        lblDescMisc4 = new javax.swing.JLabel();
+        txtDescricao5 = new javax.swing.JTextArea();
+        jPanel12 = new javax.swing.JPanel();
         lblTituloPet5 = new javax.swing.JLabel();
-        jRadioButton5 = new javax.swing.JRadioButton();
-        jRadioButton4 = new javax.swing.JRadioButton();
-        jRadioButton3 = new javax.swing.JRadioButton();
-        jRadioButton1 = new javax.swing.JRadioButton();
-        jRadioButton2 = new javax.swing.JRadioButton();
+        radio5 = new javax.swing.JRadioButton();
+        radio4 = new javax.swing.JRadioButton();
+        radio3 = new javax.swing.JRadioButton();
+        radio1 = new javax.swing.JRadioButton();
+        radio2 = new javax.swing.JRadioButton();
 
         setBackground(new java.awt.Color(255, 255, 255));
         setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
@@ -118,10 +217,24 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
 
         jPanel17.setLayout(new javax.swing.BoxLayout(jPanel17, javax.swing.BoxLayout.Y_AXIS));
 
-        jLabel31.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
-        jLabel31.setText("Responsável: ");
-        jLabel31.setMaximumSize(new java.awt.Dimension(90, 12));
-        jPanel17.add(jLabel31);
+        lblResponsavel1.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        lblResponsavel1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblResponsavel1.setText("Raça:");
+        lblResponsavel1.setMaximumSize(new java.awt.Dimension(400, 12));
+        jPanel17.add(lblResponsavel1);
+
+        lblDescMisc.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        lblDescMisc.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblDescMisc.setText("Descricao: ");
+        lblDescMisc.setMaximumSize(new java.awt.Dimension(400, 12));
+        jPanel17.add(lblDescMisc);
+
+        txtDescricao1.setColumns(20);
+        txtDescricao1.setRows(3);
+        txtDescricao1.setTabSize(3);
+        txtDescricao1.setAlignmentX(0.0F);
+        txtDescricao1.setMaximumSize(new java.awt.Dimension(325, 2147483647));
+        jPanel17.add(txtDescricao1);
 
         lblTituloPet1.setFont(new java.awt.Font("SansSerif", 0, 36)); // NOI18N
         lblTituloPet1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -132,24 +245,28 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
         jPanelCardPet1.setLayout(jPanelCardPet1Layout);
         jPanelCardPet1Layout.setHorizontalGroup(
             jPanelCardPet1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanelCardPet1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanelCardPet1Layout.createSequentialGroup()
-                    .addContainerGap()
-                    .addComponent(jPanel17, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addComponent(lblImagemPet1, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
             .addGroup(jPanelCardPet1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jPanel18, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(jPanelCardPet1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanelCardPet1Layout.createSequentialGroup()
+                        .addComponent(jPanel18, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(jPanelCardPet1Layout.createSequentialGroup()
+                        .addGroup(jPanelCardPet1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jPanel17, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addGroup(jPanelCardPet1Layout.createSequentialGroup()
+                                .addComponent(lblImagemPet1, javax.swing.GroupLayout.PREFERRED_SIZE, 234, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 0, Short.MAX_VALUE)))
+                        .addContainerGap())))
         );
         jPanelCardPet1Layout.setVerticalGroup(
             jPanelCardPet1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanelCardPet1Layout.createSequentialGroup()
                 .addComponent(lblImagemPet1)
-                .addGap(11, 11, 11)
+                .addGap(3, 3, 3)
                 .addComponent(jPanel18, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jPanel17, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 6, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jPanel17, javax.swing.GroupLayout.DEFAULT_SIZE, 86, Short.MAX_VALUE))
         );
 
         jPanelGroupPets.add(jPanelCardPet1);
@@ -161,10 +278,24 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
 
         jPanel13.setLayout(new javax.swing.BoxLayout(jPanel13, javax.swing.BoxLayout.Y_AXIS));
 
-        jLabel27.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
-        jLabel27.setText("Responsável: ");
-        jLabel27.setMaximumSize(new java.awt.Dimension(90, 12));
-        jPanel13.add(jLabel27);
+        lblResponsavel2.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        lblResponsavel2.setText("Raca:");
+        lblResponsavel2.setMaximumSize(new java.awt.Dimension(400, 12));
+        jPanel13.add(lblResponsavel2);
+
+        lblDescMisc1.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        lblDescMisc1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblDescMisc1.setText("Descricao: ");
+        lblDescMisc1.setMaximumSize(new java.awt.Dimension(400, 12));
+        jPanel13.add(lblDescMisc1);
+
+        txtDescricao2.setColumns(20);
+        txtDescricao2.setRows(3);
+        txtDescricao2.setTabSize(3);
+        txtDescricao2.setWrapStyleWord(true);
+        txtDescricao2.setAlignmentX(0.0F);
+        txtDescricao2.setMaximumSize(new java.awt.Dimension(350, 2147483647));
+        jPanel13.add(txtDescricao2);
 
         lblTituloPet2.setFont(new java.awt.Font("SansSerif", 0, 36)); // NOI18N
         lblTituloPet2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -175,23 +306,26 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
         jPanelCardPet2.setLayout(jPanelCardPet2Layout);
         jPanelCardPet2Layout.setHorizontalGroup(
             jPanelCardPet2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanelCardPet2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanelCardPet2Layout.createSequentialGroup()
-                    .addContainerGap()
-                    .addComponent(jPanel13, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addComponent(lblImagemPet2, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
             .addGroup(jPanelCardPet2Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jPanel14, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(jPanelCardPet2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanelCardPet2Layout.createSequentialGroup()
+                        .addComponent(jPanel13, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addContainerGap())
+                    .addGroup(jPanelCardPet2Layout.createSequentialGroup()
+                        .addGroup(jPanelCardPet2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblImagemPet2, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jPanel14, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 0, Short.MAX_VALUE))))
         );
         jPanelCardPet2Layout.setVerticalGroup(
             jPanelCardPet2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanelCardPet2Layout.createSequentialGroup()
                 .addComponent(lblImagemPet2)
-                .addGap(11, 11, 11)
+                .addGap(5, 5, 5)
                 .addComponent(jPanel14, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel13, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jPanel13, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
@@ -204,10 +338,24 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
 
         jPanel10.setLayout(new javax.swing.BoxLayout(jPanel10, javax.swing.BoxLayout.Y_AXIS));
 
-        jLabel23.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
-        jLabel23.setText("Responsável: ");
-        jLabel23.setMaximumSize(new java.awt.Dimension(90, 12));
-        jPanel10.add(jLabel23);
+        lblResponsavel3.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        lblResponsavel3.setText("Raca: ");
+        lblResponsavel3.setMaximumSize(new java.awt.Dimension(400, 12));
+        jPanel10.add(lblResponsavel3);
+
+        lblDescMisc2.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        lblDescMisc2.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblDescMisc2.setText("Descricao: ");
+        lblDescMisc2.setMaximumSize(new java.awt.Dimension(400, 12));
+        jPanel10.add(lblDescMisc2);
+
+        txtDescricao3.setColumns(20);
+        txtDescricao3.setRows(3);
+        txtDescricao3.setTabSize(3);
+        txtDescricao3.setWrapStyleWord(true);
+        txtDescricao3.setAlignmentX(0.0F);
+        txtDescricao3.setMaximumSize(new java.awt.Dimension(350, 2147483647));
+        jPanel10.add(txtDescricao3);
 
         lblTituloPet3.setFont(new java.awt.Font("SansSerif", 0, 36)); // NOI18N
         lblTituloPet3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -218,24 +366,26 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
         jPanelCardPet3.setLayout(jPanelCardPet3Layout);
         jPanelCardPet3Layout.setHorizontalGroup(
             jPanelCardPet3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanelCardPet3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanelCardPet3Layout.createSequentialGroup()
-                    .addContainerGap()
-                    .addComponent(jPanel10, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addComponent(lblImagemPet3, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(jPanelCardPet3Layout.createSequentialGroup()
+                .addComponent(lblImagemPet3, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
             .addGroup(jPanelCardPet3Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(jPanelCardPet3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(jPanelCardPet3Layout.createSequentialGroup()
+                        .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
         );
         jPanelCardPet3Layout.setVerticalGroup(
             jPanelCardPet3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanelCardPet3Layout.createSequentialGroup()
                 .addComponent(lblImagemPet3)
-                .addGap(11, 11, 11)
+                .addGap(5, 5, 5)
                 .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel10, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(14, Short.MAX_VALUE))
+                .addComponent(jPanel10, javax.swing.GroupLayout.DEFAULT_SIZE, 91, Short.MAX_VALUE))
         );
 
         jPanelGroupPets.add(jPanelCardPet3);
@@ -247,10 +397,24 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
 
         jPanel7.setLayout(new javax.swing.BoxLayout(jPanel7, javax.swing.BoxLayout.Y_AXIS));
 
-        jLabel19.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
-        jLabel19.setText("Responsável: ");
-        jLabel19.setMaximumSize(new java.awt.Dimension(90, 12));
-        jPanel7.add(jLabel19);
+        lblResponsavel4.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        lblResponsavel4.setText("Raca:");
+        lblResponsavel4.setMaximumSize(new java.awt.Dimension(400, 12));
+        jPanel7.add(lblResponsavel4);
+
+        lblDescMisc3.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        lblDescMisc3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblDescMisc3.setText("Descricao: ");
+        lblDescMisc3.setMaximumSize(new java.awt.Dimension(400, 12));
+        jPanel7.add(lblDescMisc3);
+
+        txtDescricao4.setColumns(20);
+        txtDescricao4.setRows(3);
+        txtDescricao4.setTabSize(3);
+        txtDescricao4.setWrapStyleWord(true);
+        txtDescricao4.setAlignmentX(0.0F);
+        txtDescricao4.setMaximumSize(new java.awt.Dimension(350, 2147483647));
+        jPanel7.add(txtDescricao4);
 
         lblTituloPet4.setFont(new java.awt.Font("SansSerif", 0, 36)); // NOI18N
         lblTituloPet4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -261,123 +425,139 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
         jPanelCardPet4.setLayout(jPanelCardPet4Layout);
         jPanelCardPet4Layout.setHorizontalGroup(
             jPanelCardPet4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanelCardPet4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanelCardPet4Layout.createSequentialGroup()
-                    .addContainerGap()
-                    .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addComponent(lblImagemPet4, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
             .addGroup(jPanelCardPet4Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(jPanelCardPet4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanelCardPet4Layout.createSequentialGroup()
+                        .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addContainerGap())
+                    .addGroup(jPanelCardPet4Layout.createSequentialGroup()
+                        .addGroup(jPanelCardPet4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblImagemPet4, javax.swing.GroupLayout.PREFERRED_SIZE, 234, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 0, Short.MAX_VALUE))))
         );
         jPanelCardPet4Layout.setVerticalGroup(
             jPanelCardPet4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanelCardPet4Layout.createSequentialGroup()
                 .addComponent(lblImagemPet4)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, 75, Short.MAX_VALUE)
-                .addContainerGap())
+                .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, 87, Short.MAX_VALUE))
         );
 
         jPanelGroupPets.add(jPanelCardPet4);
 
-        jPanelCardPe5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jPanelCardPet5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         lblImagemPet5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/modulovotacao/view/images/cachorro.png"))); // NOI18N
         lblImagemPet5.setToolTipText("");
 
-        jPanel5.setLayout(new javax.swing.BoxLayout(jPanel5, javax.swing.BoxLayout.Y_AXIS));
+        jPanel9.setLayout(new javax.swing.BoxLayout(jPanel9, javax.swing.BoxLayout.Y_AXIS));
 
-        jLabel15.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
-        jLabel15.setText("Responsável: ");
-        jLabel15.setMaximumSize(new java.awt.Dimension(90, 12));
-        jPanel5.add(jLabel15);
+        lblResponsavel5.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        lblResponsavel5.setText("Raca: ");
+        lblResponsavel5.setMaximumSize(new java.awt.Dimension(400, 12));
+        jPanel9.add(lblResponsavel5);
+
+        lblDescMisc4.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        lblDescMisc4.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblDescMisc4.setText("Descricao: ");
+        lblDescMisc4.setMaximumSize(new java.awt.Dimension(400, 12));
+        jPanel9.add(lblDescMisc4);
+
+        txtDescricao5.setColumns(20);
+        txtDescricao5.setRows(3);
+        txtDescricao5.setTabSize(3);
+        txtDescricao5.setWrapStyleWord(true);
+        txtDescricao5.setAlignmentX(0.0F);
+        txtDescricao5.setMaximumSize(new java.awt.Dimension(350, 2147483647));
+        jPanel9.add(txtDescricao5);
 
         lblTituloPet5.setFont(new java.awt.Font("SansSerif", 0, 36)); // NOI18N
         lblTituloPet5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTituloPet5.setText("PET5");
-        jPanel4.add(lblTituloPet5);
+        jPanel12.add(lblTituloPet5);
 
-        javax.swing.GroupLayout jPanelCardPe5Layout = new javax.swing.GroupLayout(jPanelCardPe5);
-        jPanelCardPe5.setLayout(jPanelCardPe5Layout);
-        jPanelCardPe5Layout.setHorizontalGroup(
-            jPanelCardPe5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanelCardPe5Layout.createSequentialGroup()
+        javax.swing.GroupLayout jPanelCardPet5Layout = new javax.swing.GroupLayout(jPanelCardPet5);
+        jPanelCardPet5.setLayout(jPanelCardPet5Layout);
+        jPanelCardPet5Layout.setHorizontalGroup(
+            jPanelCardPet5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanelCardPet5Layout.createSequentialGroup()
                 .addComponent(lblImagemPet5, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
-            .addGroup(jPanelCardPe5Layout.createSequentialGroup()
+            .addGroup(jPanelCardPet5Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanelCardPe5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(jPanelCardPet5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanelCardPet5Layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(jPanel12, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
-        jPanelCardPe5Layout.setVerticalGroup(
-            jPanelCardPe5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanelCardPe5Layout.createSequentialGroup()
+        jPanelCardPet5Layout.setVerticalGroup(
+            jPanelCardPet5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanelCardPet5Layout.createSequentialGroup()
                 .addComponent(lblImagemPet5)
-                .addGap(11, 11, 11)
-                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 21, Short.MAX_VALUE))
+                .addComponent(jPanel12, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jPanel9, javax.swing.GroupLayout.DEFAULT_SIZE, 87, Short.MAX_VALUE))
         );
 
-        jPanelGroupPets.add(jPanelCardPe5);
+        jPanelGroupPets.add(jPanelCardPet5);
 
-        grupoOpcoesCandidatos.add(jRadioButton5);
+        grupoOpcoesCandidatos.add(radio5);
 
-        grupoOpcoesCandidatos.add(jRadioButton4);
+        grupoOpcoesCandidatos.add(radio4);
 
-        grupoOpcoesCandidatos.add(jRadioButton3);
+        grupoOpcoesCandidatos.add(radio3);
 
-        grupoOpcoesCandidatos.add(jRadioButton1);
+        grupoOpcoesCandidatos.add(radio1);
 
-        grupoOpcoesCandidatos.add(jRadioButton2);
+        grupoOpcoesCandidatos.add(radio2);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jPanelGroupPets, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGap(20, 20, 20))
-            .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(120, 120, 120)
-                .addComponent(jRadioButton1)
+                .addComponent(radio1)
                 .addGap(241, 241, 241)
-                .addComponent(jRadioButton2)
+                .addComponent(radio2)
                 .addGap(227, 227, 227)
-                .addComponent(jRadioButton3)
+                .addComponent(radio3)
                 .addGap(237, 237, 237)
-                .addComponent(jRadioButton4)
+                .addComponent(radio4)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jRadioButton5)
+                .addComponent(radio5)
                 .addGap(137, 137, 137))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jPanel15, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                        .addGap(0, 0, 0)
+                        .addComponent(jPanel15, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(jPanelGroupPets, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jPanelGroupPets, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jPanelGroupPets, javax.swing.GroupLayout.PREFERRED_SIZE, 411, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jRadioButton2)
-                    .addComponent(jRadioButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(radio2)
+                    .addComponent(radio1, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addComponent(jRadioButton4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jRadioButton3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addComponent(jRadioButton5))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 52, Short.MAX_VALUE)
-                .addComponent(jPanel15, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                        .addComponent(radio4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(radio3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(radio5))
+                .addGap(0, 0, 0)
+                .addComponent(jPanel15, javax.swing.GroupLayout.DEFAULT_SIZE, 141, Short.MAX_VALUE)
+                .addGap(0, 0, 0))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -391,15 +571,20 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 577, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 585, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVotarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVotarActionPerformed
-        // TODO add your handling code here:
+        if(confirmacaoAberta){
+            return;
+        }
+        TelaVotacao telaPrincipal = (TelaVotacao) getTopLevelAncestor();
+        telaPrincipal.exibirTelaConfirmacao(this, eleitorAtual, candidatos.get(getRadioIndex()));
+        confirmacaoAberta = true;
     }//GEN-LAST:event_btnVotarActionPerformed
 
 
@@ -407,54 +592,83 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
     private javax.swing.JButton btnVotar;
     private javax.swing.ButtonGroup grupoOpcoesCandidatos;
     private javax.swing.JLabel jLabel14;
-    private javax.swing.JLabel jLabel15;
-    private javax.swing.JLabel jLabel19;
-    private javax.swing.JLabel jLabel23;
-    private javax.swing.JLabel jLabel27;
-    private javax.swing.JLabel jLabel31;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel11;
+    private javax.swing.JPanel jPanel12;
     private javax.swing.JPanel jPanel13;
     private javax.swing.JPanel jPanel14;
     private javax.swing.JPanel jPanel15;
     private javax.swing.JPanel jPanel17;
     private javax.swing.JPanel jPanel18;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
-    private javax.swing.JPanel jPanelCardPe5;
+    private javax.swing.JPanel jPanel9;
     private javax.swing.JPanel jPanelCardPet1;
     private javax.swing.JPanel jPanelCardPet2;
     private javax.swing.JPanel jPanelCardPet3;
     private javax.swing.JPanel jPanelCardPet4;
+    private javax.swing.JPanel jPanelCardPet5;
     private javax.swing.JPanel jPanelGroupPets;
-    private javax.swing.JRadioButton jRadioButton1;
-    private javax.swing.JRadioButton jRadioButton2;
-    private javax.swing.JRadioButton jRadioButton3;
-    private javax.swing.JRadioButton jRadioButton4;
-    private javax.swing.JRadioButton jRadioButton5;
+    private javax.swing.JLabel lblDescMisc;
+    private javax.swing.JLabel lblDescMisc1;
+    private javax.swing.JLabel lblDescMisc2;
+    private javax.swing.JLabel lblDescMisc3;
+    private javax.swing.JLabel lblDescMisc4;
     private javax.swing.JLabel lblImagemPet1;
     private javax.swing.JLabel lblImagemPet2;
     private javax.swing.JLabel lblImagemPet3;
     private javax.swing.JLabel lblImagemPet4;
     private javax.swing.JLabel lblImagemPet5;
+    private javax.swing.JLabel lblResponsavel1;
+    private javax.swing.JLabel lblResponsavel2;
+    private javax.swing.JLabel lblResponsavel3;
+    private javax.swing.JLabel lblResponsavel4;
+    private javax.swing.JLabel lblResponsavel5;
     private javax.swing.JLabel lblTituloPet1;
     private javax.swing.JLabel lblTituloPet2;
     private javax.swing.JLabel lblTituloPet3;
     private javax.swing.JLabel lblTituloPet4;
     private javax.swing.JLabel lblTituloPet5;
+    private javax.swing.JRadioButton radio1;
+    private javax.swing.JRadioButton radio2;
+    private javax.swing.JRadioButton radio3;
+    private javax.swing.JRadioButton radio4;
+    private javax.swing.JRadioButton radio5;
+    private javax.swing.JTextArea txtDescricao1;
+    private javax.swing.JTextArea txtDescricao2;
+    private javax.swing.JTextArea txtDescricao3;
+    private javax.swing.JTextArea txtDescricao4;
+    private javax.swing.JTextArea txtDescricao5;
     // End of variables declaration//GEN-END:variables
-    private JLabel listaTitulos[] = {
-        lblTituloPet1, lblTituloPet2,
-        lblTituloPet3, lblTituloPet4,
-        lblTituloPet5
-    };
-    private JLabel listaImagensLabels[] = {
-        lblImagemPet2, lblImagemPet3,
-        lblImagemPet3, lblImagemPet4,
-        lblImagemPet5
-    };
+    private void initCustomVars(){
+        listaTitulos = new ArrayList<JLabel>( List.of(
+            lblTituloPet1, lblTituloPet2,
+            lblTituloPet3, lblTituloPet4,
+            lblTituloPet5
+        ));
+        
+        listaImagensLabels = new ArrayList<JLabel>( List.of(
+            lblImagemPet1, lblImagemPet2,
+            lblImagemPet3, lblImagemPet4,
+            lblImagemPet5
+        ));
+        
+        listaResponsaveis = new ArrayList<JLabel>( List.of(
+            lblResponsavel1, lblResponsavel2,
+            lblResponsavel3, lblResponsavel4,
+            lblResponsavel5
+        ));
+          
+        listaDescricoes = new ArrayList<JTextArea>( List.of(
+            txtDescricao1, txtDescricao2,
+            txtDescricao3, txtDescricao4,
+            txtDescricao5
+        ));
+    }
+    private ArrayList<JLabel> listaTitulos;
+    private ArrayList<JLabel> listaImagensLabels;
+    private ArrayList<JLabel> listaResponsaveis;
+    private ArrayList<JTextArea> listaDescricoes;
 }
