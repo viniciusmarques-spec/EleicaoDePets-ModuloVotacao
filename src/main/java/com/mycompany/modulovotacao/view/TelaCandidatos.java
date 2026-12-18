@@ -9,6 +9,11 @@ import com.mycompany.modulovotacao.controller.ControladorVotacao;
 import com.mycompany.modulovotacao.controller.dto.DTOCandidato;
 import com.mycompany.modulovotacao.controller.dto.DTOEleitor;
 import com.mycompany.modulovotacao.controller.dto.DTOImagem;
+import java.awt.BasicStroke;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Font;
+import java.awt.Graphics2D;
 import java.net.URL;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -16,8 +21,14 @@ import java.util.List;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import java.awt.Image;
+import java.awt.RenderingHints;
+import java.awt.Graphics;
+import javax.swing.Icon;
 import javax.swing.JOptionPane;
+import javax.swing.JRadioButton;
 import javax.swing.JTextArea;
+import javax.swing.SwingConstants;
+import javax.swing.UIManager;
 /**
  *
  * @author 202412030005
@@ -48,10 +59,18 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
 
         initComponents();
         initCustomVars();
+        
+    for (JRadioButton rb : listaRadios) {
+        rb.setIcon(new RadioIcon(32, false));
+        rb.setSelectedIcon(new RadioIcon(32, true));
+        rb.setHorizontalAlignment(SwingConstants.CENTER);
+        rb.setOpaque(false);
+    }
         preencherTitulos();
         preencherResponsaveis();
         preencherDescricoes();
         preencherFotos();
+
         //setSize(1280, 720);
     }
     
@@ -86,7 +105,7 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
     
     private void preencherResponsaveis(){
         int i = 0;
-        for(JLabel responsavelJLabel : listaResponsaveis){
+        for(JLabel responsavelJLabel : listaRacas){
             DTOCandidato candidato = candidatos.get(i);
             responsavelJLabel.setText( "Raça: "+candidato.raca);
             i++;
@@ -147,7 +166,7 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
         jPanelCardPet1 = new javax.swing.JPanel();
         lblImagemPet1 = new javax.swing.JLabel();
         jPanel17 = new javax.swing.JPanel();
-        lblResponsavel1 = new javax.swing.JLabel();
+        lblRaca1 = new javax.swing.JLabel();
         lblDescMisc = new javax.swing.JLabel();
         txtDescricao1 = new javax.swing.JTextArea();
         jPanel18 = new javax.swing.JPanel();
@@ -155,7 +174,7 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
         jPanelCardPet2 = new javax.swing.JPanel();
         lblImagemPet2 = new javax.swing.JLabel();
         jPanel13 = new javax.swing.JPanel();
-        lblResponsavel2 = new javax.swing.JLabel();
+        lblRaca2 = new javax.swing.JLabel();
         lblDescMisc1 = new javax.swing.JLabel();
         txtDescricao2 = new javax.swing.JTextArea();
         jPanel14 = new javax.swing.JPanel();
@@ -163,7 +182,7 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
         jPanelCardPet3 = new javax.swing.JPanel();
         lblImagemPet3 = new javax.swing.JLabel();
         jPanel10 = new javax.swing.JPanel();
-        lblResponsavel3 = new javax.swing.JLabel();
+        lblRaca3 = new javax.swing.JLabel();
         lblDescMisc2 = new javax.swing.JLabel();
         txtDescricao3 = new javax.swing.JTextArea();
         jPanel11 = new javax.swing.JPanel();
@@ -171,7 +190,7 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
         jPanelCardPet4 = new javax.swing.JPanel();
         lblImagemPet4 = new javax.swing.JLabel();
         jPanel7 = new javax.swing.JPanel();
-        lblResponsavel4 = new javax.swing.JLabel();
+        lblRaca4 = new javax.swing.JLabel();
         lblDescMisc3 = new javax.swing.JLabel();
         txtDescricao4 = new javax.swing.JTextArea();
         jPanel8 = new javax.swing.JPanel();
@@ -179,7 +198,7 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
         jPanelCardPet5 = new javax.swing.JPanel();
         lblImagemPet5 = new javax.swing.JLabel();
         jPanel9 = new javax.swing.JPanel();
-        lblResponsavel5 = new javax.swing.JLabel();
+        lblRaca5 = new javax.swing.JLabel();
         lblDescMisc4 = new javax.swing.JLabel();
         txtDescricao5 = new javax.swing.JTextArea();
         jPanel12 = new javax.swing.JPanel();
@@ -217,11 +236,11 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
 
         jPanel17.setLayout(new javax.swing.BoxLayout(jPanel17, javax.swing.BoxLayout.Y_AXIS));
 
-        lblResponsavel1.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
-        lblResponsavel1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        lblResponsavel1.setText("Raça:");
-        lblResponsavel1.setMaximumSize(new java.awt.Dimension(400, 12));
-        jPanel17.add(lblResponsavel1);
+        lblRaca1.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        lblRaca1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblRaca1.setText("Raça:");
+        lblRaca1.setMaximumSize(new java.awt.Dimension(400, 12));
+        jPanel17.add(lblRaca1);
 
         lblDescMisc.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         lblDescMisc.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -229,10 +248,12 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
         lblDescMisc.setMaximumSize(new java.awt.Dimension(400, 12));
         jPanel17.add(lblDescMisc);
 
+        txtDescricao1.setEditable(false);
         txtDescricao1.setColumns(20);
         txtDescricao1.setRows(3);
         txtDescricao1.setTabSize(3);
         txtDescricao1.setAlignmentX(0.0F);
+        txtDescricao1.setAutoscrolls(false);
         txtDescricao1.setMaximumSize(new java.awt.Dimension(325, 2147483647));
         jPanel17.add(txtDescricao1);
 
@@ -278,10 +299,10 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
 
         jPanel13.setLayout(new javax.swing.BoxLayout(jPanel13, javax.swing.BoxLayout.Y_AXIS));
 
-        lblResponsavel2.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
-        lblResponsavel2.setText("Raca:");
-        lblResponsavel2.setMaximumSize(new java.awt.Dimension(400, 12));
-        jPanel13.add(lblResponsavel2);
+        lblRaca2.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        lblRaca2.setText("Raca:");
+        lblRaca2.setMaximumSize(new java.awt.Dimension(400, 12));
+        jPanel13.add(lblRaca2);
 
         lblDescMisc1.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         lblDescMisc1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -289,11 +310,13 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
         lblDescMisc1.setMaximumSize(new java.awt.Dimension(400, 12));
         jPanel13.add(lblDescMisc1);
 
+        txtDescricao2.setEditable(false);
         txtDescricao2.setColumns(20);
         txtDescricao2.setRows(3);
         txtDescricao2.setTabSize(3);
         txtDescricao2.setWrapStyleWord(true);
         txtDescricao2.setAlignmentX(0.0F);
+        txtDescricao2.setAutoscrolls(false);
         txtDescricao2.setMaximumSize(new java.awt.Dimension(350, 2147483647));
         jPanel13.add(txtDescricao2);
 
@@ -338,10 +361,10 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
 
         jPanel10.setLayout(new javax.swing.BoxLayout(jPanel10, javax.swing.BoxLayout.Y_AXIS));
 
-        lblResponsavel3.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
-        lblResponsavel3.setText("Raca: ");
-        lblResponsavel3.setMaximumSize(new java.awt.Dimension(400, 12));
-        jPanel10.add(lblResponsavel3);
+        lblRaca3.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        lblRaca3.setText("Raca: ");
+        lblRaca3.setMaximumSize(new java.awt.Dimension(400, 12));
+        jPanel10.add(lblRaca3);
 
         lblDescMisc2.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         lblDescMisc2.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -349,11 +372,13 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
         lblDescMisc2.setMaximumSize(new java.awt.Dimension(400, 12));
         jPanel10.add(lblDescMisc2);
 
+        txtDescricao3.setEditable(false);
         txtDescricao3.setColumns(20);
         txtDescricao3.setRows(3);
         txtDescricao3.setTabSize(3);
         txtDescricao3.setWrapStyleWord(true);
         txtDescricao3.setAlignmentX(0.0F);
+        txtDescricao3.setAutoscrolls(false);
         txtDescricao3.setMaximumSize(new java.awt.Dimension(350, 2147483647));
         jPanel10.add(txtDescricao3);
 
@@ -397,10 +422,10 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
 
         jPanel7.setLayout(new javax.swing.BoxLayout(jPanel7, javax.swing.BoxLayout.Y_AXIS));
 
-        lblResponsavel4.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
-        lblResponsavel4.setText("Raca:");
-        lblResponsavel4.setMaximumSize(new java.awt.Dimension(400, 12));
-        jPanel7.add(lblResponsavel4);
+        lblRaca4.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        lblRaca4.setText("Raca:");
+        lblRaca4.setMaximumSize(new java.awt.Dimension(400, 12));
+        jPanel7.add(lblRaca4);
 
         lblDescMisc3.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         lblDescMisc3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -408,11 +433,13 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
         lblDescMisc3.setMaximumSize(new java.awt.Dimension(400, 12));
         jPanel7.add(lblDescMisc3);
 
+        txtDescricao4.setEditable(false);
         txtDescricao4.setColumns(20);
         txtDescricao4.setRows(3);
         txtDescricao4.setTabSize(3);
         txtDescricao4.setWrapStyleWord(true);
         txtDescricao4.setAlignmentX(0.0F);
+        txtDescricao4.setAutoscrolls(false);
         txtDescricao4.setMaximumSize(new java.awt.Dimension(350, 2147483647));
         jPanel7.add(txtDescricao4);
 
@@ -456,10 +483,10 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
 
         jPanel9.setLayout(new javax.swing.BoxLayout(jPanel9, javax.swing.BoxLayout.Y_AXIS));
 
-        lblResponsavel5.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
-        lblResponsavel5.setText("Raca: ");
-        lblResponsavel5.setMaximumSize(new java.awt.Dimension(400, 12));
-        jPanel9.add(lblResponsavel5);
+        lblRaca5.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        lblRaca5.setText("Raca: ");
+        lblRaca5.setMaximumSize(new java.awt.Dimension(400, 12));
+        jPanel9.add(lblRaca5);
 
         lblDescMisc4.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         lblDescMisc4.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -467,11 +494,13 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
         lblDescMisc4.setMaximumSize(new java.awt.Dimension(400, 12));
         jPanel9.add(lblDescMisc4);
 
+        txtDescricao5.setEditable(false);
         txtDescricao5.setColumns(20);
         txtDescricao5.setRows(3);
         txtDescricao5.setTabSize(3);
         txtDescricao5.setWrapStyleWord(true);
         txtDescricao5.setAlignmentX(0.0F);
+        txtDescricao5.setAutoscrolls(false);
         txtDescricao5.setMaximumSize(new java.awt.Dimension(350, 2147483647));
         jPanel9.add(txtDescricao5);
 
@@ -515,6 +544,7 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
         grupoOpcoesCandidatos.add(radio3);
 
         grupoOpcoesCandidatos.add(radio1);
+        radio1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
 
         grupoOpcoesCandidatos.add(radio2);
 
@@ -523,22 +553,20 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(120, 120, 120)
+                .addGap(103, 103, 103)
                 .addComponent(radio1)
-                .addGap(241, 241, 241)
+                .addGap(243, 243, 243)
                 .addComponent(radio2)
-                .addGap(227, 227, 227)
+                .addGap(228, 228, 228)
                 .addComponent(radio3)
-                .addGap(237, 237, 237)
+                .addGap(238, 238, 238)
                 .addComponent(radio4)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(radio5)
-                .addGap(137, 137, 137))
+                .addGap(121, 121, 121))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
-                        .addGap(0, 0, 0)
-                        .addComponent(jPanel15, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(jPanel15, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanelGroupPets, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
@@ -548,16 +576,15 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
                 .addContainerGap()
                 .addComponent(jPanelGroupPets, javax.swing.GroupLayout.PREFERRED_SIZE, 411, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(radio2)
-                    .addComponent(radio1, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addComponent(radio4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(radio3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addComponent(radio5))
-                .addGap(0, 0, 0)
-                .addComponent(jPanel15, javax.swing.GroupLayout.DEFAULT_SIZE, 141, Short.MAX_VALUE)
-                .addGap(0, 0, 0))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(radio2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(radio4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(radio3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(radio5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(radio1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(28, 28, 28)
+                .addComponent(jPanel15, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -621,11 +648,11 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
     private javax.swing.JLabel lblImagemPet3;
     private javax.swing.JLabel lblImagemPet4;
     private javax.swing.JLabel lblImagemPet5;
-    private javax.swing.JLabel lblResponsavel1;
-    private javax.swing.JLabel lblResponsavel2;
-    private javax.swing.JLabel lblResponsavel3;
-    private javax.swing.JLabel lblResponsavel4;
-    private javax.swing.JLabel lblResponsavel5;
+    private javax.swing.JLabel lblRaca1;
+    private javax.swing.JLabel lblRaca2;
+    private javax.swing.JLabel lblRaca3;
+    private javax.swing.JLabel lblRaca4;
+    private javax.swing.JLabel lblRaca5;
     private javax.swing.JLabel lblTituloPet1;
     private javax.swing.JLabel lblTituloPet2;
     private javax.swing.JLabel lblTituloPet3;
@@ -655,10 +682,9 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
             lblImagemPet5
         ));
         
-        listaResponsaveis = new ArrayList<JLabel>( List.of(
-            lblResponsavel1, lblResponsavel2,
-            lblResponsavel3, lblResponsavel4,
-            lblResponsavel5
+        listaRacas = new ArrayList<JLabel>( List.of(lblRaca1, lblRaca2,
+            lblRaca3, lblRaca4,
+            lblRaca5
         ));
           
         listaDescricoes = new ArrayList<JTextArea>( List.of(
@@ -666,9 +692,47 @@ public class TelaCandidatos extends javax.swing.JInternalFrame {
             txtDescricao3, txtDescricao4,
             txtDescricao5
         ));
+        
+        listaRadios = new ArrayList<JRadioButton>( List.of( 
+                radio1, radio2,
+                radio3, radio4, 
+                radio5 
+        ));
     }
     private ArrayList<JLabel> listaTitulos;
     private ArrayList<JLabel> listaImagensLabels;
-    private ArrayList<JLabel> listaResponsaveis;
+    private ArrayList<JLabel> listaRacas;
     private ArrayList<JTextArea> listaDescricoes;
+    private ArrayList<JRadioButton> listaRadios;
+    
+    private static class RadioIcon implements Icon {
+        private final int size;
+        private final boolean selected;
+
+        RadioIcon(int size, boolean selected) {
+            this.size = size;
+            this.selected = selected;
+        }
+
+        @Override
+        public void paintIcon(Component c, Graphics g, int x, int y) {
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                                RenderingHints.VALUE_ANTIALIAS_ON);
+            g2.setColor(Color.WHITE);
+            g2.fillOval(x, y, size, size);
+            g2.setColor(Color.BLACK);                 // strong outline
+            g2.setStroke(new BasicStroke(3));
+            g2.drawOval(x + 2, y + 2, size - 4, size - 4);
+            if (selected) {
+                int d = size / 2;
+                g2.setColor(new Color(0, 150, 60));   // green dot when selected
+                g2.fillOval(x + (size - d) / 2, y + (size - d) / 2, d, d);
+            }
+            g2.dispose();
+        }
+
+        @Override public int getIconWidth()  { return size; }
+        @Override public int getIconHeight() { return size; }
+    }
 }

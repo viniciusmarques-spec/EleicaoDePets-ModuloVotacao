@@ -78,24 +78,21 @@
         <DimensionLayout dim="0">
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" alignment="0" attributes="0">
-                  <EmptySpace min="-2" pref="120" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="103" max="-2" attributes="0"/>
                   <Component id="radio1" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace min="-2" pref="241" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="243" max="-2" attributes="0"/>
                   <Component id="radio2" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace min="-2" pref="227" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="228" max="-2" attributes="0"/>
                   <Component id="radio3" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace min="-2" pref="237" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="238" max="-2" attributes="0"/>
                   <Component id="radio4" min="-2" max="-2" attributes="0"/>
                   <EmptySpace max="32767" attributes="0"/>
                   <Component id="radio5" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace min="-2" pref="137" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="121" max="-2" attributes="0"/>
               </Group>
               <Group type="102" alignment="0" attributes="0">
                   <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                      <Group type="102" alignment="0" attributes="0">
-                          <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
-                          <Component id="jPanel15" max="32767" attributes="0"/>
-                      </Group>
+                      <Component id="jPanel15" alignment="0" max="32767" attributes="0"/>
                       <Component id="jPanelGroupPets" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
@@ -108,18 +105,16 @@
                   <EmptySpace max="-2" attributes="0"/>
                   <Component id="jPanelGroupPets" min="-2" pref="411" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
-                  <Group type="103" groupAlignment="0" attributes="0">
-                      <Component id="radio2" min="-2" max="-2" attributes="0"/>
-                      <Component id="radio1" alignment="0" min="-2" pref="21" max="-2" attributes="0"/>
-                      <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
-                          <Component id="radio4" alignment="0" max="32767" attributes="0"/>
-                          <Component id="radio3" alignment="0" max="32767" attributes="0"/>
-                      </Group>
-                      <Component id="radio5" min="-2" max="-2" attributes="0"/>
+                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                      <Component id="radio2" max="32767" attributes="0"/>
+                      <Component id="radio4" alignment="0" max="32767" attributes="0"/>
+                      <Component id="radio3" alignment="0" max="32767" attributes="0"/>
+                      <Component id="radio5" max="32767" attributes="0"/>
+                      <Component id="radio1" max="32767" attributes="0"/>
                   </Group>
-                  <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
-                  <Component id="jPanel15" pref="141" max="32767" attributes="0"/>
-                  <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="28" max="-2" attributes="0"/>
+                  <Component id="jPanel15" min="-2" pref="114" max="-2" attributes="0"/>
+                  <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -206,7 +201,7 @@
                     <Property name="axis" type="int" value="1"/>
                   </Layout>
                   <SubComponents>
-                    <Component class="javax.swing.JLabel" name="lblResponsavel1">
+                    <Component class="javax.swing.JLabel" name="lblRaca1">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="SansSerif" size="12" style="0"/>
@@ -232,10 +227,12 @@
                     </Component>
                     <Component class="javax.swing.JTextArea" name="txtDescricao1">
                       <Properties>
+                        <Property name="editable" type="boolean" value="false"/>
                         <Property name="columns" type="int" value="20"/>
                         <Property name="rows" type="int" value="3"/>
                         <Property name="tabSize" type="int" value="3"/>
                         <Property name="alignmentX" type="float" value="0.0"/>
+                        <Property name="autoscrolls" type="boolean" value="false"/>
                         <Property name="maximumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[325, 2147483647]"/>
                         </Property>
@@ -318,7 +315,7 @@
                     <Property name="axis" type="int" value="1"/>
                   </Layout>
                   <SubComponents>
-                    <Component class="javax.swing.JLabel" name="lblResponsavel2">
+                    <Component class="javax.swing.JLabel" name="lblRaca2">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="SansSerif" size="12" style="0"/>
@@ -343,11 +340,13 @@
                     </Component>
                     <Component class="javax.swing.JTextArea" name="txtDescricao2">
                       <Properties>
+                        <Property name="editable" type="boolean" value="false"/>
                         <Property name="columns" type="int" value="20"/>
                         <Property name="rows" type="int" value="3"/>
                         <Property name="tabSize" type="int" value="3"/>
                         <Property name="wrapStyleWord" type="boolean" value="true"/>
                         <Property name="alignmentX" type="float" value="0.0"/>
+                        <Property name="autoscrolls" type="boolean" value="false"/>
                         <Property name="maximumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[350, 2147483647]"/>
                         </Property>
@@ -428,7 +427,7 @@
                     <Property name="axis" type="int" value="1"/>
                   </Layout>
                   <SubComponents>
-                    <Component class="javax.swing.JLabel" name="lblResponsavel3">
+                    <Component class="javax.swing.JLabel" name="lblRaca3">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="SansSerif" size="12" style="0"/>
@@ -453,11 +452,13 @@
                     </Component>
                     <Component class="javax.swing.JTextArea" name="txtDescricao3">
                       <Properties>
+                        <Property name="editable" type="boolean" value="false"/>
                         <Property name="columns" type="int" value="20"/>
                         <Property name="rows" type="int" value="3"/>
                         <Property name="tabSize" type="int" value="3"/>
                         <Property name="wrapStyleWord" type="boolean" value="true"/>
                         <Property name="alignmentX" type="float" value="0.0"/>
+                        <Property name="autoscrolls" type="boolean" value="false"/>
                         <Property name="maximumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[350, 2147483647]"/>
                         </Property>
@@ -539,7 +540,7 @@
                     <Property name="axis" type="int" value="1"/>
                   </Layout>
                   <SubComponents>
-                    <Component class="javax.swing.JLabel" name="lblResponsavel4">
+                    <Component class="javax.swing.JLabel" name="lblRaca4">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="SansSerif" size="12" style="0"/>
@@ -564,11 +565,13 @@
                     </Component>
                     <Component class="javax.swing.JTextArea" name="txtDescricao4">
                       <Properties>
+                        <Property name="editable" type="boolean" value="false"/>
                         <Property name="columns" type="int" value="20"/>
                         <Property name="rows" type="int" value="3"/>
                         <Property name="tabSize" type="int" value="3"/>
                         <Property name="wrapStyleWord" type="boolean" value="true"/>
                         <Property name="alignmentX" type="float" value="0.0"/>
+                        <Property name="autoscrolls" type="boolean" value="false"/>
                         <Property name="maximumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[350, 2147483647]"/>
                         </Property>
@@ -649,7 +652,7 @@
                     <Property name="axis" type="int" value="1"/>
                   </Layout>
                   <SubComponents>
-                    <Component class="javax.swing.JLabel" name="lblResponsavel5">
+                    <Component class="javax.swing.JLabel" name="lblRaca5">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="SansSerif" size="12" style="0"/>
@@ -674,11 +677,13 @@
                     </Component>
                     <Component class="javax.swing.JTextArea" name="txtDescricao5">
                       <Properties>
+                        <Property name="editable" type="boolean" value="false"/>
                         <Property name="columns" type="int" value="20"/>
                         <Property name="rows" type="int" value="3"/>
                         <Property name="tabSize" type="int" value="3"/>
                         <Property name="wrapStyleWord" type="boolean" value="true"/>
                         <Property name="alignmentX" type="float" value="0.0"/>
+                        <Property name="autoscrolls" type="boolean" value="false"/>
                         <Property name="maximumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[350, 2147483647]"/>
                         </Property>
@@ -730,6 +735,11 @@
           <Properties>
             <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
               <ComponentRef name="grupoOpcoesCandidatos"/>
+            </Property>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+              <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+                <LineBorder roundedCorners="true"/>
+              </Border>
             </Property>
           </Properties>
         </Component>

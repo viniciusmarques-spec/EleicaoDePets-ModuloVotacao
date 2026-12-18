@@ -21,7 +21,7 @@ import java.util.ArrayList;
 public class DAOEleicao {
     public Eleicao consultarSituacao() throws SQLException{
         Eleicao eleicao = null;
-        String SQLstring = "SELECT * from eleicao";
+        String SQLstring = "SELECT * from eleicao WHERE status = 'ABERTA'";
         Connection con = null;
         try{
            con = new ConexaoBanco().conecta();

@@ -48,9 +48,4 @@ public class Candidato {
     public Imagem getFotografia() {
         return fotografia;
     }
-
-
-
-    
-    
 }

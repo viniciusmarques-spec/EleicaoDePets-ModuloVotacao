@@ -5,11 +5,13 @@ import com.mycompany.modulovotacao.controller.dto.DTOCandidato;
 import com.mycompany.modulovotacao.controller.dto.DTOEleitor;
 import com.mycompany.modulovotacao.controller.dto.DTOImagem;
 import com.mycompany.modulovotacao.controller.dto.DTOVoto;
+import javax.sound.sampled.*;
 import java.awt.Image;
 import java.net.URL;
 import java.sql.SQLException;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
+import javax.swing.Timer;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -51,7 +53,7 @@ public class TelaConfirmacao extends javax.swing.JInternalFrame {
         }
         
         lblTituloPet.setText(candidatoEscolhido.nomePet);
-        lblResponsavel.setText("Raça:"+ candidatoEscolhido.raca);
+        lblRaca.setText("Raça:"+ candidatoEscolhido.raca);
         txtDescricao.setText(candidatoEscolhido.descricao);
     }
 
@@ -68,9 +70,8 @@ public class TelaConfirmacao extends javax.swing.JInternalFrame {
         jPanelCardPet3 = new javax.swing.JPanel();
         lblImagemPet = new javax.swing.JLabel();
         jPanel13 = new javax.swing.JPanel();
-        lblResponsavel = new javax.swing.JLabel();
+        lblRaca = new javax.swing.JLabel();
         lblDescMisc = new javax.swing.JLabel();
-        jScrollPane1 = new javax.swing.JScrollPane();
         txtDescricao = new javax.swing.JTextArea();
         jPanel14 = new javax.swing.JPanel();
         lblTituloPet = new javax.swing.JLabel();
@@ -90,11 +91,11 @@ public class TelaConfirmacao extends javax.swing.JInternalFrame {
 
         jPanel13.setLayout(new javax.swing.BoxLayout(jPanel13, javax.swing.BoxLayout.Y_AXIS));
 
-        lblResponsavel.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
-        lblResponsavel.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        lblResponsavel.setText("Responsável: ");
-        lblResponsavel.setMaximumSize(new java.awt.Dimension(400, 12));
-        jPanel13.add(lblResponsavel);
+        lblRaca.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        lblRaca.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblRaca.setText("Raca: ");
+        lblRaca.setMaximumSize(new java.awt.Dimension(400, 12));
+        jPanel13.add(lblRaca);
 
         lblDescMisc.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         lblDescMisc.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -102,16 +103,14 @@ public class TelaConfirmacao extends javax.swing.JInternalFrame {
         lblDescMisc.setMaximumSize(new java.awt.Dimension(400, 12));
         jPanel13.add(lblDescMisc);
 
-        jScrollPane1.setAlignmentX(0.0F);
-        jScrollPane1.setMaximumSize(new java.awt.Dimension(400, 32767));
-
+        txtDescricao.setEditable(false);
         txtDescricao.setColumns(20);
         txtDescricao.setRows(3);
         txtDescricao.setTabSize(3);
+        txtDescricao.setAlignmentX(0.0F);
+        txtDescricao.setAutoscrolls(false);
         txtDescricao.setMaximumSize(new java.awt.Dimension(350, 2147483647));
-        jScrollPane1.setViewportView(txtDescricao);
-
-        jPanel13.add(jScrollPane1);
+        jPanel13.add(txtDescricao);
 
         lblTituloPet.setFont(new java.awt.Font("SansSerif", 0, 36)); // NOI18N
         lblTituloPet.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -221,7 +220,10 @@ public class TelaConfirmacao extends javax.swing.JInternalFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnConfirmarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConfirmarActionPerformed
+        int inicioBuzinaSeg = 2;
+        int fimBuzinaSeg = 4;
         ControladorVotacao controlador = new ControladorVotacao();
+
         
         try{
             DTOVoto voto = controlador.confirmarVoto(
@@ -232,9 +234,23 @@ public class TelaConfirmacao extends javax.swing.JInternalFrame {
             TelaVotacao telaPrincipal = (TelaVotacao) getTopLevelAncestor();
             telaPrincipal.exibirTelaComprovacao(voto, candidatoEscolhido);
             dispose();
+            
+
+            URL url = getClass().getResource("/sounds/buzina.wav");
+            AudioInputStream audio = AudioSystem.getAudioInputStream(url);
+            Clip clip = AudioSystem.getClip();
+            clip.open(audio);
+            clip.setMicrosecondPosition((long) (inicioBuzinaSeg * 1000000));
+            clip.start();
+            int duracaoMs = (int) ((fimBuzinaSeg - inicioBuzinaSeg) * 1000);
+            Timer timer = new javax.swing.Timer(duracaoMs, ev -> clip.stop());
+            timer.setRepeats(false);
+            timer.start();
         } catch(SQLException e){
             e.printStackTrace();
             JOptionPane.showMessageDialog(this,e.getMessage(), null ,JOptionPane.ERROR_MESSAGE);
+        } catch(Exception e){
+            e.printStackTrace();
         }
     }//GEN-LAST:event_btnConfirmarActionPerformed
 
@@ -281,10 +297,9 @@ public class TelaConfirmacao extends javax.swing.JInternalFrame {
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanelCardPet3;
-    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblDescMisc;
     private javax.swing.JLabel lblImagemPet;
-    private javax.swing.JLabel lblResponsavel;
+    private javax.swing.JLabel lblRaca;
     private javax.swing.JLabel lblTituloPet;
     private javax.swing.JTextArea txtDescricao;
     // End of variables declaration//GEN-END:variables

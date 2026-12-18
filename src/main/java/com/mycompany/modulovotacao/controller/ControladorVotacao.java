@@ -29,8 +29,8 @@ public class ControladorVotacao {
     }
     
     public DTOEleitor identificarEleitor(String matricula, String senha) throws SQLException, Exception{
-        if(matricula.isBlank() && senha.isBlank()){
-            
+        if(matricula.isBlank() || senha.isBlank()){
+            throw new Exception("Informe a sua matrícula e senha");
         }
         
         DAOEleitor daoEleitor = new DAOEleitor();
@@ -63,9 +63,10 @@ public class ControladorVotacao {
         return dtoCandidatos;
     }
     
-    public void selecionarCandidato(int idCandidato){
+    //desconsidere
+    //public void selecionarCandidato(int idCandidato){
         
-    }
+    //}
     
     public DTOVoto confirmarVoto(int idEleitor, int idCandidato) throws  SQLException{
         DAOCandidato daoCandidato = new DAOCandidato();
